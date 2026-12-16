@@ -1,0 +1,59 @@
+name: Verification CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: python3 -m pip install --upgrade pip mpmath pytest
+      - name: Layer 1 - Zero-float exact rational verification
+        run: python3 verify/verify_zero_float.py
+      - name: Layer 2 - 55-digit mpmath numerical audit
+        run: python3 verify/hp_check.py
+      - name: Layer 3 - Adversarial pytest suite
+        run: pytest -W error -v
+
+  lean-formalization:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Layer 4 - Compile Init-only Lean 4.36.0 and audit axioms
+        run: |
+          lean --version
+          lean -DwarningAsError=true -o lean/DauratGardner.olean lean/DauratGardner.lean
+          LEAN_PATH=lean lean -DwarningAsError=true lean/AuditAxioms.lean > audit_out.txt
+          cat audit_out.txt
+          python3 - <<'PY'
+          import pathlib, re
+
+          for p in sorted(pathlib.Path("lean").glob("*.lean")):
+              src = p.read_text(encoding="utf-8")
+              for forbidden in ("sorry", "admit", "native_decide"):
+                  assert not re.search(rf"\b{forbidden}\b", src), f"Forbidden token {forbidden} in {p}"
+
+          out = pathlib.Path("audit_out.txt").read_text(encoding="utf-8")
+          lines = [ln.strip() for ln in out.splitlines() if ln.strip()]
+          assert len(lines) == 21, f"Expected 21 audited theorems, got {len(lines)}"
+          allowed = {"propext", "Quot.sound"}
+          for ln in lines:
+              assert "does not depend on any axioms" in ln or "depends on axioms:" in ln, f"Unexpected line: {ln}"
+              if "depends on axioms:" in ln:
+                  bracket = ln.split("[", 1)[1].rsplit("]", 1)[0]
+                  axioms = {a.strip() for a in bracket.split(",") if a.strip()}
+                  assert axioms <= allowed, f"Disallowed axioms {axioms - allowed} in: {ln}"
+          print("LEAN_CI_AUDIT_PASS: 21 theorems, axioms <= {propext, Quot.sound}")
+          PY
