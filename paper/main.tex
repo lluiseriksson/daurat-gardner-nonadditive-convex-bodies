@@ -36,6 +36,7 @@
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\conv}{\operatorname{conv}}
 \newcommand{\inte}{\operatorname{int}}
+\newcommand{\dom}{\operatorname{dom}}
 \newcommand{\vol}{\lambda}
 \newcommand{\Haus}{\mathcal{H}}
 \newcommand{\CR}{\operatorname{CR}}
@@ -48,54 +49,57 @@
 \maketitle
 
 \begin{abstract}
-In 2005, A.~Daurat and R.~J.~Gardner posed the problem (AIM Problem List \emph{Fourier Analytic Methods in Convex Geometry}, Problem~1.46) of whether every planar convex body $K \subset \R^2$ admits a ridge-function representation
+In 2005, A.~Daurat and R.~J.~Gardner posed Problem~1.46 of the American Institute of Mathematics (AIM) problem list \emph{Fourier Analytic Methods in Convex Geometry}, asking whether every planar convex body $K \subset \R^2$ can be represented in the form
 \[
-K = \bigl\{x \in \R^2 : f_1(\langle x, v_1 \rangle) + f_2(\langle x, v_2 \rangle) + f_3(\langle x, v_3 \rangle) + f_4(\langle x, v_4 \rangle) \ge 0\bigr\}
+K = \bigl\{x \in \R^2 : (f_1 + f_2 + f_3 + f_4)(x) \ge 0\bigr\},
 \]
-for the canonical Gardner-McMullen uniqueness set $V_4 = \{(1,0),\allowbreak (0,1),\allowbreak (2,1),\allowbreak (-1,2)\}$. We resolve this problem in the negative in a sharp, quantitative, and all-dimensional form. First, we exhibit an explicit $16$-point, $4$-fold rotationally symmetric integer switching component $(X_4^+, X_4^-) \subset \Z^2$ for $V_4$ that is strictly separated by the rotated square $Q_4' = \{x \in \R^2 : |4x_1 + x_2| \le 18,\ |-x_1 + 4x_2| \le 18\}$ as well as by the smooth real-analytic strictly convex $\ell_8$-ball $\{(4x_1 + x_2)^8 + (-x_1 + 4x_2)^8 \le 15 \cdot 10^9\}$. Consequently, $Q_4'$, every convex body in the open Hausdorff ball of radius $1/\sqrt{17}$ around $Q_4'$, and every Euclidean square rotated by any angle $\phi \in (0, \arctan(1/2)) \pmod{\pi/2}$ fail to be $V_4$-additive, both pointwise and modulo Lebesgue null sets, for arbitrary (not necessarily measurable) functions $f_1, \dots, f_4 : \R \to \R$; moreover, every $V_4$-additive measurable set $A$ satisfies the quantitative lower bound $\vol_2(Q_4' \triangle A) \ge \pi/17$, and $Q_4'$ fails uniqueness among bounded measurable sets under parallel X-rays in $V_4$ despite being uniquely determined among all convex bodies. Second, we generalize this construction to a closed-form two-parameter infinite family of $4(a+b)$-point switching configurations $(X_{a,b}^+(s), X_{a,b}^-(s))$ for every $(a,b) \in \Z_{\ge 1}^2$ and every real $s > 0$, showing that every four-direction set in $\R^2$ whose projective cross-ratio orbit contains $-N$ for any integer $N \ge 4$ is a Gardner-McMullen uniqueness set for convex bodies yet admits continuous families and open Hausdorff neighborhoods of non-additive convex bodies (both polytopes and smooth real-analytic $\ell_{2p}$-balls), with exact optimal norm separation ratio $\rho_{\max}(N) = 1 + (N + \sqrt{N(N+1)})^{-1}$ at $s_*(N) = \sqrt{1 + 1/N}$. Third, we lift these obstructions to every dimension $d \ge 2$ for both codimension-$1$ ridge-function representations (allowing arbitrarily many directions $m \ge 4$ for $d \ge 3$) and $1$-dimensional parallel X-rays. Finally, we establish an exact positive complement characterizing $V$-polytopes, $V$-aligned $\ell_p$-bodies, and ellipsoids, yielding a sharp angular contrast for squares under $V_4$. All algebraic, rational, high-precision, and universal quantifier-level claims are accompanied by a zero-float rational verifier, a $55$-digit numerical audit, an adversarial test suite, and an \texttt{Init}-only Lean~4.36.0 formalization of $21$ theorems.
+where $f_1, \dots, f_4$ are ridge functions in the canonical Gardner-McMullen four-direction uniqueness set $V_4 = \{(1,0),\allowbreak (0,1),\allowbreak (2,1),\allowbreak (-1,2)\}$. We resolve this problem in the negative, in both its continuous and discrete interpretations, and establish quantitative and structural extensions across all dimensions. First, we construct an explicit $16$-point, $4$-fold rotationally symmetric integer switching component $(X_4^+, X_4^-) \subset \Z^2$ for $V_4$ that is strictly separated by the rotated square $Q_4' = \{x \in \R^2 : |4x_1 + x_2| \le 18,\ |-x_1 + 4x_2| \le 18\}$ as well as by the smooth real-analytic strictly convex $\ell_8$-ball $\{(4x_1 + x_2)^8 + (-x_1 + 4x_2)^8 \le 15 \cdot 10^9\}$. Consequently, $Q_4'$, every convex body in the open Hausdorff ball of radius $1/\sqrt{17}$ around $Q_4'$, and every Euclidean square whose edge-normal angle lies in $(0, \arctan(1/2)) \pmod{\pi/2}$ fail to be $V_4$-additive, both pointwise and modulo Lebesgue null sets, for arbitrary (not necessarily measurable) extended-real functions $f_1, \dots, f_4 : \R \to \R \cup \{-\infty\}$; every almost-everywhere $V_4$-additive measurable set $A$ satisfies $\vol_2(Q_4' \triangle A) \ge \pi/17$; $Q_4'$ fails uniqueness among bounded measurable sets under parallel X-rays in $V_4$ despite being uniquely determined among convex bodies; and the $81$-point convex lattice set $Q_4' \cap \Z^2$ refutes the discrete lattice counterpart. Second, we embed $(X_4^+, X_4^-)$ into a closed-form two-parameter family of $4(a+b)$-point switching configurations $(X_{a,b}^+(s), X_{a,b}^-(s))$ for all $(a,b) \in \Z_{\ge 1}^2$ and $s > 0$, showing that every four-direction set in $\R^2$ whose projective cross-ratio orbit contains $-N$ ($N \ge 1$) admits continuous families and open Hausdorff balls of non-additive polytopes and smooth $\ell_{2p}$-balls (with Gardner-McMullen convex-body uniqueness holding for all $N \ge 4$), and we prove a rigidity theorem showing that centrally symmetric $(K, L)$-step parallelogram zigzags close if and only if the cross-ratio is a negative integer $-KL$. Third, we lift these obstructions to every dimension $d \ge 2$ for both codimension-$1$ ridge functions and $1$-dimensional parallel X-rays. Fourth, for arbitrary finite direction sets $V \subset \R^2 \setminus \{0\}$ (rational or irrational), we prove an exact classification of convex ridge-function representations of Euclidean squares, yielding a complete angular classification under $V_4$ in the convex-ridge regime. All discrete and algebraic shadows of our results are verified across a zero-float rational script, a $55$-digit numerical audit, an adversarial test suite, and an \texttt{Init}-only Lean~4.36.0 formalization of $23$ theorems, transparently catalogued against the analytic proofs.
 \end{abstract}
 
 \section{Introduction}
 \label{sec:intro}
 
-A central theme in geometric and discrete tomography is the relationship between uniqueness of sets from finitely many parallel X-rays and their additive representability via sums of ridge functions \cite{FLRS1990,FLRS1991,GG1997,Gardner2006}. Recall that a \emph{ridge function} on $\R^d$ with normal direction $v \in \R^d \setminus \{0\}$ is a function of the form $x \mapsto f(\langle x, v \rangle)$ for some univariate function $f : \R \to \R$. Given a finite family of nonzero vectors $V = \{v_1, \dots, v_m\} \subset \R^d \setminus \{0\}$, a set $E \subset \R^d$ is called \emph{(pointwise) $V$-additive} if there exist functions $f_1, \dots, f_m : \R \to \R$ such that
+A central theme in geometric and discrete tomography is the relationship between uniqueness of sets from finitely many parallel X-rays and their additive representability via sums of ridge functions \cite{FLRS1990,FLRS1991,FS1999,GG1997,Gardner2006}. Recall that a \emph{ridge function} on $\R^d$ with normal direction $v \in \R^d \setminus \{0\}$ is a function of the form $x \mapsto f(\langle x, v \rangle)$ for some univariate function $f : \R \to \R \cup \{-\infty\}$ (constant on every hyperplane orthogonal to $v$, and in $\R^2$ constant along lines parallel to $v^\perp$). Throughout, we adopt the standard extended-real convention $(-\infty) + r = -\infty$ for all $r \in \R \cup \{-\infty\}$, with $-\infty \ge 0$ false; allowing $-\infty$ is natural because polyhedral slab indicators take $-\infty$ outside an interval. Given a finite family of nonzero vectors $V = \{v_1, \dots, v_m\} \subset \R^d \setminus \{0\}$, a set $E \subset \R^d$ is called \emph{(pointwise) $V$-additive} if there exist functions $f_1, \dots, f_m : \R \to \R \cup \{-\infty\}$ such that
 \begin{equation}
 \label{eq:v-additive}
 E = \Bigl\{ x \in \R^d : \sum_{i=1}^{m} f_i(\langle x, v_i \rangle) \ge 0 \Bigr\}.
 \end{equation}
 More generally, a Lebesgue measurable set $E \subset \R^d$ is \emph{almost-everywhere $V$-additive} if there exists a set $E_0 \subset \R^d$ of the form \eqref{eq:v-additive} such that the symmetric difference $E \triangle E_0$ is contained in a Lebesgue null set.
 
-When $f_1, \dots, f_m$ are measurable and bounded (or locally integrable), Fishburn, Lagarias, Reeds, and Shepp \cite{FLRS1990} and Gardner \cite[Section~2.6]{Gardner2006} observed the \emph{additive-set uniqueness principle}: in $\R^2$, any bounded measurable $V$-additive set $E$ is uniquely determined up to a Lebesgue null set among \emph{all} bounded measurable sets by its parallel X-rays along the orthogonal lines $u_i = v_i^\perp$ ($i = 1, \dots, m$). On the other hand, in a landmark resolution of Hammer's X-ray problem, Gardner and McMullen \cite{GM1980} proved that there exist sets of four directions in $\R^2$ that uniquely determine every planar convex body among all planar convex bodies, whereas no three directions suffice. A concrete canonical example highlighted in Gardner's monograph \cite{Gardner2006} and in the 2005 American Institute of Mathematics (AIM) workshop problem list \emph{Fourier Analytic Methods in Convex Geometry} \cite{AIM2005} is the self-orthogonal four-direction set
+For coordinate projections, Fishburn, Lagarias, Reeds, and Shepp \cite{FLRS1990,FLRS1991} and Fishburn and Shepp \cite{FS1999} analyzed additive sets and showed that bounded measurable additive sets are uniquely determined by their projections; Gardner \cite[Chapter~2]{Gardner2006} formulated the corresponding additive-set uniqueness principle for general families of subspaces and directions. For planar convex bodies, Gardner and McMullen \cite{GM1980} resolved Hammer's X-ray problem by proving that four directions suffice to uniquely determine every convex body in $\R^2$ if and only if they are not affinely equivalent to four directions of lines joining vertices of a regular polygon, whereas no three directions suffice. A concrete canonical example is the self-orthogonal four-direction set
 \begin{equation}
 \label{eq:V4}
-V_4 := \bigl\{(1,0),\ (0,1),\ (2,1),\ (-1,2)\bigr\}.
+V_4 := \bigl\{(1,0),\ (0,1),\ (2,1),\ (-1,2)\bigr\},
 \end{equation}
-Motivated by the interplay between convex-body uniqueness and the additive-set uniqueness principle, A.~Daurat and R.~J.~Gardner posed the following open problem \cite[Problem~1.46]{AIM2005}.
+for which the orthogonal line set $V_4^\perp$ coincides with $V_4$. In the 2005 American Institute of Mathematics (AIM) workshop problem list \emph{Fourier Analytic Methods in Convex Geometry} \cite{AIM2005}, Section~1 introduces this setting verbatim as follows:
 
-\medskip
-\noindent\textbf{Problem (Daurat and Gardner, AIM 2005, Problem~1.46).}
-\emph{Is it possible to represent every convex body $K \subset \R^2$ in the form
-\[
-K = \bigl\{x \in \R^2 : f_1(\langle x, v_1 \rangle) + f_2(\langle x, v_2 \rangle) + f_3(\langle x, v_3 \rangle) + f_4(\langle x, v_4 \rangle) \ge 0\bigr\},
-\]
-where $f_1, \dots, f_4$ are ridge functions in the four directions $v_1 = (1,0)$, $v_2 = (0,1)$, $v_3 = (2,1)$, and $v_4 = (-1,2)$?}
-\medskip
+\begin{quote}
+\emph{``We say that a measurable function $f : \R^2 \to \R$ is a ridge function if it is constant in one direction, i.e., $f(x) = g(\langle x, v \rangle)$ for some $g : \R \to \R$, and $v \in S^1$. Given $n$ ridge functions $f_1, \dots, f_n$ with directions $v_1, \dots, v_n$ respectively, the set $E = \{x \in \R^2 : (f_1 + \cdots + f_n)(x) \ge 0\}$ is uniquely determined among all measurable sets by the X-rays in the directions of $v_1, \dots, v_n$. It is known that there are sets of four directions such that every planar convex body can be determined by X-rays in those directions (for example, the directions of $v_1 = (1,0)$, $v_2 = (0,1)$, $v_3 = (2,1)$, $v_4 = (-1,2)$ work). However, no set of three directions is enough.''}
+\end{quote}
 
-In this paper we answer the Daurat-Gardner problem in the negative and develop a complete explicit family of obstructions covering all negative-integer cross-ratios and all Euclidean dimensions $d \ge 2$. Crucially, our refutation does not assume continuity, measurability, or integrability of the univariate functions $f_i : \R \to \R$; it rules out representation even by completely arbitrary functions $f_i : \R \to \R$, both pointwise and up to sets of Lebesgue measure zero, and simultaneously exhibits explicit bounded measurable sets $E \ne K$ sharing identical parallel X-rays with the convex body $K$.
+\noindent Immediately following this preamble, A.~Daurat and R.~Gardner pose Problem~1.46 \cite{AIM2005}:
+
+\begin{quote}
+\textbf{Problem 1.46 [A.~Daurat and R.~Gardner].} \emph{``Is it possible to represent any convex body $K \subset \R^2$ in the form $K = \{x \in \R^2 : (f_1 + f_2 + f_3 + f_4)(x) \ge 0\}$ where $f_1, \dots, f_4$ are ridge functions in the above four directions?''}
+\end{quote}
+
+Notice that because $V_4$ is self-orthogonal ($v_1 \perp v_2$ and $v_3 \perp v_4$), the normal directions $v_i$ of the ridge functions and the X-ray directions $v_i^\perp$ along which each ridge function is constant span the exact same four lines. In the discrete lattice literature, Fishburn and Shepp \cite{FS1999} and Brunetti, Dulio, and Peri \cite{BDP2013,BDP2014,BDP2015} investigated non-additive sets of uniqueness in finite grids and bounded subsets of $\Z^n$, while Gardner and Gritzmann \cite{GG1997}, Daurat \cite{Daurat2005}, and Brunetti and Daurat \cite{BD2003} studied the determination and reconstruction of convex lattice sets from four discrete X-rays. However, Daurat and Gardner's Problem~1.46 concerns \emph{planar convex bodies} $K \subset \R^2$ under the four-direction uniqueness set $V_4$.
+
+In this paper we answer Problem~1.46 in the negative (in both the continuous convex-body formulation stated in \cite{AIM2005} and its discrete convex lattice-set analogue), without assuming continuity, measurability, or finiteness of the univariate functions $f_i : \R \to \R \cup \{-\infty\}$. We then construct an explicit two-parameter family covering all negative-integer projective cross-ratios, prove a rigidity theorem characterizing when single-zigzag parallelogram switching components exist, lift the obstructions to all dimensions $d \ge 2$, and establish an exact classification of convex ridge-function representations of Euclidean squares for arbitrary finite direction sets $V \subset \R^2 \setminus \{0\}$.
 
 \subsection{Main Results}
 \label{subsec:main-results}
 
-Throughout, a \emph{convex body} in $\R^d$ is a compact convex set with nonempty interior, $\vol_d$ denotes $d$-dimensional Lebesgue measure, $\omega_d = \vol_d(B_2^d)$ is the volume of the Euclidean unit ball $B_2^d$, $B(z, r)$ denotes the open Euclidean ball of radius $r$ centered at $z$, and $d_H$ denotes the Hausdorff metric on the space $\mathcal{K}^d$ of convex bodies in $\R^d$.
+Throughout, a \emph{convex body} in $\R^d$ is a compact convex set with nonempty interior, $\mathcal{K}^d$ denotes the space of convex bodies in $\R^d$ equipped with the Hausdorff metric $d_H$, $\vol_d$ denotes $d$-dimensional Lebesgue measure, $\omega_d = \vol_d(B_2^d)$ is the volume of the Euclidean unit ball $B_2^d$, and $B(z, r)$ (respectively $\overline{B}(z, r)$) denotes the open (respectively closed) Euclidean ball of radius $r$ centered at $z$. We define the \emph{rotation angle} $\phi \in [0, \pi/2)$ of a Euclidean square in $\R^2$ to be the angle that one of its outer edge normals makes with the positive $x_1$-axis (uniquely determined modulo $\pi/2$).
 
-\begin{theorem}[Complete Refutation of Daurat-Gardner Problem~1.46]
+\begin{theorem}[Refutation of Daurat-Gardner Problem~1.46]
 \label{thm:dg16}
 Let $V_4 = \{(1,0),\allowbreak (0,1),\allowbreak (2,1),\allowbreak (-1,2)\}$, and define the $16$-point integer configuration $(X_4^+, X_4^-) \subset \Z^2$ by
 \begin{align*}
 X_4^+ &:= \bigl\{(-5,3),\ (-4,-1),\ (-3,-5),\ (-1,4),\ (1,-4),\ (3,5),\ (4,1),\ (5,-3)\bigr\}, \\
 X_4^- &:= \bigl\{(-5,1),\ (-4,-3),\ (-3,4),\ (-1,-5),\ (1,5),\ (3,-4),\ (4,3),\ (5,-1)\bigr\},
 \end{align*}
-and define the rotated square and smooth real-analytic strictly convex $\ell_8$-ball
+together with the rotated square and smooth real-analytic strictly convex $\ell_8$-ball
 \begin{align*}
 Q_4' &:= \bigl\{(x_1, x_2) \in \R^2 : |4x_1 + x_2| \le 18 \text{ and } |-x_1 + 4x_2| \le 18\bigr\}, \\
 B_{8}^{\mathrm{rot}} &:= \bigl\{(x_1, x_2) \in \R^2 : (4x_1 + x_2)^8 + (-x_1 + 4x_2)^8 \le 15 \cdot 10^9\bigr\}.
@@ -103,7 +107,7 @@ B_{8}^{\mathrm{rot}} &:= \bigl\{(x_1, x_2) \in \R^2 : (4x_1 + x_2)^8 + (-x_1 + 4
 Then the following hold:
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
 \item \textup{(Exact switching and separation.)} All $16$ points of $X_4^+ \cup X_4^-$ are pairwise distinct at Euclidean distance at least $2$, the multisets $\{\langle p, v_i \rangle : p \in X_4^+\}$ and $\{\langle q, v_i \rangle : q \in X_4^-\}$ coincide for every $v_i \in V_4$, every $p \in X_4^+$ satisfies $\max(|4p_1+p_2|, |-p_1+4p_2|) = 17$ and $(4p_1+p_2)^8 + (-p_1+4p_2)^8 \le 2 \cdot 17^8 = 13{,}951{,}514{,}882$, and every $q \in X_4^-$ satisfies $\max(|4q_1+q_2|, |-q_1+4q_2|) = 19$ and $(4q_1+q_2)^8 + (-q_1+4q_2)^8 \ge 19^8 + 8^8 = 17{,}000{,}340{,}257$.
-\item \textup{(Pointwise and a.e.\ non-additivity with quantitative $L^1$ gap.)} Neither $Q_4'$, nor $B_8^{\mathrm{rot}}$, nor any convex body $K$ in the open Hausdorff ball $\{K \in \mathcal{K}^2 : d_H(K, Q_4') < 1/\sqrt{17}\}$ is pointwise or almost-everywhere $V_4$-additive for any arbitrary functions $f_1, \dots, f_4 : \R \to \R$. In fact, every measurable set $A \subset \R^2$ that is almost-everywhere $V_4$-additive satisfies
+\item \textup{(Pointwise and a.e.\ non-additivity with quantitative $L^1$ lower bound.)} Neither $Q_4'$, nor $B_8^{\mathrm{rot}}$, nor any convex body $K$ in the open Hausdorff ball $\{K \in \mathcal{K}^2 : d_H(K, Q_4') < 1/\sqrt{17}\}$ is pointwise or almost-everywhere $V_4$-additive for arbitrary functions $f_1, \dots, f_4 : \R \to \R \cup \{-\infty\}$. Moreover, every measurable set $A \subset \R^2$ that is almost-everywhere $V_4$-additive satisfies
 \[
 \vol_2(Q_4' \triangle A) \ge \frac{\pi}{17}.
 \]
@@ -112,11 +116,12 @@ Then the following hold:
 E_r := \Bigl(Q_4' \setminus \bigcup_{p \in X_4^+} B(p, r)\Bigr) \cup \bigcup_{q \in X_4^-} B(q, r)
 \]
 satisfies $\vol_2(Q_4' \triangle E_r) = 16\pi r^2 > 0$ and has the exact same parallel X-rays as $Q_4'$ in all four directions of $V_4$. An analogous ball-swap competitor exists for $B_8^{\mathrm{rot}}$ and for every $K$ with $d_H(K, Q_4') < 1/\sqrt{17}$.
-\item \textup{(Continuous angular arc of non-additive squares.)} Every Euclidean square in $\R^2$ of any positive side length, any center, and any rotation angle $\phi \in (0, \arctan(1/2)) \pmod{\pi/2}$ is neither pointwise nor almost-everywhere $V_4$-additive, and is not uniquely determined among bounded measurable sets by its parallel X-rays in $V_4$.
+\item \textup{(Continuous angular arc of non-additive squares.)} Every Euclidean square in $\R^2$ of any positive side length, any center, and any rotation angle $\phi \in (0, \arctan(1/2)) \pmod{\pi/2}$ is neither pointwise nor almost-everywhere $V_4$-additive for arbitrary $f_1, \dots, f_4 : \R \to \R \cup \{-\infty\}$, and is not uniquely determined among bounded measurable sets by its parallel X-rays in $V_4$.
+\item \textup{(Discrete convex lattice set refutation.)} The $81$-point convex lattice set $L_4 := Q_4' \cap \Z^2$ is uniquely determined among all convex lattice sets in $\Z^2$ by its discrete X-rays in $V_4$, yet $L_4$ is not $V_4$-additive on $\Z^2$ for arbitrary $f_1, \dots, f_4 : \Z \to \R \cup \{-\infty\}$, and the distinct $81$-point lattice set $E_{\mathrm{disc}} := (L_4 \setminus X_4^+) \cup X_4^-$ has identical discrete X-rays in all four directions of $V_4$.
 \end{enumerate}
 \end{theorem}
 
-The $16$-point configuration $(X_4^+, X_4^-)$ is the $(a,b,s) = (2,2,1)$ instance (rescaled by $1/2$) of a universal two-parameter discrete and one-parameter continuous family covering every negative-integer projective cross-ratio. For positive integers $a, b \ge 1$, define the four-direction ridge-normal set and its orthogonal X-ray direction set
+The $16$-point configuration $(X_4^+, X_4^-)$ is the $(a,b,s) = (2,2,1)$ instance (rescaled by $1/2$) of a universal two-parameter discrete and one-parameter continuous family. For positive integers $a, b \ge 1$, define the four-direction ridge-normal set and its orthogonal X-ray direction set
 \begin{equation}
 \label{eq:Vab}
 V_{a,b} := \bigl\{(1,0),\ (0,1),\ (a,1),\ (-1,b)\bigr\}, \qquad U_{a,b} := \bigl\{(0,1),\ (1,0),\ (1,-a),\ (b,1)\bigr\}.
@@ -135,7 +140,7 @@ u(x_1, x_2) := -\frac{a(s+1)x_1 + x_2}{a}, \qquad v(x_1, x_2) := \frac{-x_1 + b(
 \end{equation}
 and the separating parallelogram $Q_{a,b}'(s) := \{x \in \R^2 : |u(x)| \le M(ab, s) + s \text{ and } |v(x)| \le M(ab, s) + s\}$.
 
-\begin{theorem}[Universal Two-Parameter Family and All-Negative-Integer Cross-Ratio Refutation]
+\begin{theorem}[Universal Two-Parameter Family and Negative-Integer Cross-Ratio Refutation]
 \label{thm:universal-ab}
 Let $(a, b) \in \Z_{\ge 1}^2$, $N := ab$, and $s > 0$.
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
@@ -145,36 +150,38 @@ Let $(a, b) \in \Z_{\ge 1}^2$, $N := ab$, and $s > 0$.
 \max\bigl(|u(q)|, |v(q)|\bigr) &= M(N, s) + 2s && \forall\, q \in X_{a,b}^-(s),
 \end{align*}
 with every $q \in X_{a,b}^-(s)$ lying strictly in the open interior of an edge of $\{\max(|u|,|v|) = M(N,s)+2s\}$.
-\item \textup{(Optimal separation ratio and smooth $\ell_{2p}$-balls.)} The relative separation ratio
+\item \textup{(Optimal family separation ratio and smooth $\ell_{2p}$-balls.)} Within this one-parameter family, the relative separation ratio
 \[
 \rho(N, s) := \frac{M(N, s) + 2s}{M(N, s)} = 1 + \frac{2s}{N(s+1)^2 + 1}
 \]
-achieves its unique global maximum over $s \in (0, \infty)$ at $s_*(N) = \sqrt{1 + 1/N}$, with optimal value
+attains its unique global maximum over $s \in (0, \infty)$ at $s_*(N) = \sqrt{1 + 1/N}$, with optimal value
 \[
 \rho_{\max}(N) = 1 + \frac{1}{N + \sqrt{N(N+1)}}.
 \]
 Moreover, for every real exponent $q > \ln 2 / \ln \rho(N, s)$ (in particular, every even integer $2p > \ln 2 / \ln \rho(N, s)$), setting $R_q := \tfrac{1}{2}(2^{1/q} M(N,s) + M(N,s) + 2s)$ yields a strictly convex $\ell_q$-ball $\{|u(x)|^q + |v(x)|^q \le R_q^q\}$ (smooth and real-analytic when $q = 2p$) that strictly separates $X_{a,b}^+(s)$ from $X_{a,b}^-(s)$.
-\item \textup{(Boundary margin, open Hausdorff ball, and quantitative $L^1$ bound.)} Let
+\item \textup{(Boundary margin, open Hausdorff ball, and quantitative $L^1$ lower bound.)} Let
 \[
 \delta_{\mathrm{bdry}}(a, b, s) := \min\!\left(\frac{a s}{\sqrt{a^2(s+1)^2 + 1}},\ \frac{b s}{\sqrt{b^2(s+1)^2 + 1}}\right) < \frac{s}{s+1} < 1.
 \]
-Then every convex body $K$ with $d_H(K, Q_{a,b}'(s)) < \delta_{\mathrm{bdry}}(a,b,s)$ is neither pointwise nor almost-everywhere $V_{a,b}$-additive for arbitrary functions $f_1, \dots, f_4 : \R \to \R$, fails uniqueness among bounded measurable sets under parallel X-rays in $U_{a,b}$, and satisfies $\vol_2(Q_{a,b}'(s) \triangle A) \ge \pi \delta_{\mathrm{bdry}}(a, b, s)^2$ for every almost-everywhere $V_{a,b}$-additive measurable set $A \subset \R^2$.
-\item \textup{(All negative-integer cross-ratios $N \ge 4$.)} Let $V \subset \R^2 \setminus \{0\}$ be any four-direction set whose projective cross-ratio orbit contains $-N$ for some integer $N \ge 4$ (equivalently, contains any element of $\{-N, -1/N, N+1, 1/(N+1), N/(N+1), (N+1)/N\}$). Then $V^\perp$ is a genuine Gardner-McMullen uniqueness set for planar convex bodies, yet $V$ admits a continuous one-parameter family of non-$V$-additive parallelograms, smooth real-analytic strictly convex $\ell_{2p}$-balls, and a nonempty open Hausdorff ball of convex bodies failing both $V$-additivity and measurable X-ray uniqueness in $V^\perp$.
+Then every convex body $K \in \mathcal{K}^2$ with $d_H(K, Q_{a,b}'(s)) = \varepsilon < \delta_{\mathrm{bdry}}(a,b,s)$ is neither pointwise nor almost-everywhere $V_{a,b}$-additive for arbitrary $f_1, \dots, f_4 : \R \to \R \cup \{-\infty\}$, fails uniqueness among bounded measurable sets under parallel X-rays in $U_{a,b}$, and satisfies $\vol_2(K \triangle A) \ge \pi (\delta_{\mathrm{bdry}}(a, b, s) - \varepsilon)^2$ for every almost-everywhere $V_{a,b}$-additive measurable set $A \subset \R^2$. In particular, for $K = Q_{a,b}'(s)$ we have $\vol_2(Q_{a,b}'(s) \triangle A) \ge \pi \delta_{\mathrm{bdry}}(a, b, s)^2$.
+\item \textup{(All negative-integer cross-ratios $N \ge 1$ and convex-body uniqueness for $N \ge 4$.)} Let $V \subset \R^2 \setminus \{0\}$ be any four-direction set whose projective cross-ratio orbit contains $-N$ for some integer $N \ge 1$ (equivalently, contains any element of $\{-N, -1/N, N+1, 1/(N+1), N/(N+1), (N+1)/N\}$). Then $V$ admits a continuous one-parameter family of non-$V$-additive parallelograms, smooth real-analytic strictly convex $\ell_{2p}$-balls, and a nonempty open Hausdorff ball of convex bodies failing both $V$-additivity and measurable X-ray uniqueness in $V^\perp$. Whenever $N \ge 4$, $V^\perp$ is simultaneously a Gardner-McMullen uniqueness set for all planar convex bodies.
 \end{enumerate}
 \end{theorem}
 
-Next, we lift the obstruction to every Euclidean dimension $d \ge 2$, simultaneously covering codimension-$1$ ridge-function representations (with arbitrarily many directions when $d \ge 3$) and $1$-dimensional parallel X-rays.
+As we show in Proposition~\ref{prop:rigidity} below, the appearance of negative-integer cross-ratios $-N$ is not accidental: for a general four-direction set $V_\gamma = \{(1,0), (0,1), (1,1), (-1, \gamma)\}$ ($\gamma > 0$), a centrally symmetric $(K, L)$-step parallelogram zigzag with the canonical bijection pattern exists \emph{if and only if} $\gamma = KL \in \Z_{\ge 1}$, and uniquely recovers $(X_{L,K}^+(s), X_{L,K}^-(s))$ up to affine rescaling.
+
+Next, we lift the obstruction to every Euclidean dimension $d \ge 2$, covering both codimension-$1$ ridge-function representations and $1$-dimensional parallel X-rays.
 
 \begin{theorem}[All-Dimensions $d \ge 2$ Lifting]
 \label{thm:all-dim}
-Let $d \ge 2$, let $(a, b) \in \Z_{\ge 1}^2$ with $N = ab \ge 4$, let $s > 0$, and let $H \subset \R^d$ be a $2$-dimensional linear subspace identified isometrically with $\R^2 \times \{0\}^{d-2}$.
+Let $d \ge 2$, let $(a, b) \in \Z_{\ge 1}^2$ with $N = ab \ge 1$, let $s > 0$, and let $H \subset \R^d$ be a $2$-dimensional linear subspace identified isometrically with $\R^2 \times \{0\}^{d-2}$.
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
-\item \textup{(Codimension-$1$ ridge functions with arbitrarily many directions when $d \ge 3$.)} Let $W = \{w_1, \dots, w_m\} \subset \R^d \setminus \{0\}$ ($m \ge 4$) be any finite set of nonzero vectors whose orthogonal projections $\pi_H(w_j)$ onto $H$ are all nonzero and lie in the union of the four lines spanned by $V_{a,b} \subset H$ (for $d \ge 3$, $W$ can consist of arbitrarily many $m \ge 4$ pairwise non-collinear directions). Then both the convex polytope $K_d := Q_{a,b}'(s) \times [-1, 1]^{d-2}$ and the smooth real-analytic strictly convex body
+\item \textup{(Codimension-$1$ ridge functions.)} Let $W = \{w_1, \dots, w_m\} \subset \R^d \setminus \{0\}$ be any finite set of nonzero vectors whose orthogonal projections $\pi_H(w_j)$ onto $H$ are all nonzero and lie in the union of the four lines spanned by $V_{a,b} \subset H$ (for $d \ge 3$, $W$ can consist of arbitrarily many pairwise non-collinear directions projecting onto these four planar lines). Then both the convex polytope $K_d := Q_{a,b}'(s) \times [-1, 1]^{d-2}$ and the smooth real-analytic strictly convex body
 \[
 B_{d, 2p} := \Bigl\{(x, y) \in \R^2 \times \R^{d-2} : u(x)^{2p} + v(x)^{2p} + \sum_{k=1}^{d-2} y_k^{2p} \le R_{2p}^{2p}\Bigr\}
 \]
-(for any integer $p > \ln 2 / (2 \ln \rho(N, s))$) fail to be pointwise or almost-everywhere $W$-additive for arbitrary functions $f_1, \dots, f_m : \R \to \R$, fail uniqueness among bounded measurable sets in $\R^d$ under hyperplane X-rays orthogonal to $W$, and satisfy $\vol_d(K_d \triangle A) \ge \omega_d \delta_{\mathrm{bdry}}(a, b, s)^d$ for every almost-everywhere $W$-additive measurable set $A \subset \R^d$. The same failures hold on the open Hausdorff ball $\{K \in \mathcal{K}^d : d_H(K, K_d) < \delta_{\mathrm{bdry}}(a, b, s)\}$.
-\item \textup{(1D parallel X-rays in $\R^d$.)} Let $U_{a,b} \subset H \subset \R^d$ be the four coplanar orthogonal directions \eqref{eq:Vab}. Then every convex body in $\R^d$ is uniquely determined among all convex bodies in $\R^d$ by its $1$-dimensional parallel X-rays in $U_{a,b}$, yet for every $r \in (0, \delta_{\mathrm{bdry}}(a, b, s))$ the bounded measurable set
+(for any integer $p > \ln 2 / (2 \ln \rho(N, s))$) fail to be pointwise or almost-everywhere $W$-additive for arbitrary $f_1, \dots, f_m : \R \to \R \cup \{-\infty\}$, fail uniqueness among bounded measurable sets in $\R^d$ under hyperplane X-rays orthogonal to $W$, and satisfy $\vol_d(K_d \triangle A) \ge \omega_d \delta_{\mathrm{bdry}}(a, b, s)^d$ for every almost-everywhere $W$-additive measurable set $A \subset \R^d$. The same non-additivity and measurable non-uniqueness hold on the open Hausdorff ball $\{K \in \mathcal{K}^d : d_H(K, K_d) < \delta_{\mathrm{bdry}}(a, b, s)\}$.
+\item \textup{(1D parallel X-rays in $\R^d$.)} Let $U_{a,b} \subset H \subset \R^d$ be the four coplanar orthogonal directions \eqref{eq:Vab}. When $N \ge 4$, every convex body in $\R^d$ is uniquely determined among all convex bodies in $\R^d$ by its $1$-dimensional parallel X-rays in $U_{a,b}$ (as follows by $2$-dimensional slicing from \cite{GM1980,GG1997,Gardner2006}), yet for every $N \ge 1$ and every $r \in (0, \delta_{\mathrm{bdry}}(a, b, s))$, the bounded measurable set
 \[
 E_{d, r} := \Bigl(K_d \setminus \bigcup_{p \in X_{a,b}^+(s) \times \{0\}} B^d(p, r)\Bigr) \cup \bigcup_{q \in X_{a,b}^-(s) \times \{0\}} B^d(q, r)
 \]
@@ -182,28 +189,36 @@ satisfies $\vol_d(K_d \triangle E_{d, r}) = 4(a+b)\omega_d r^d > 0$ and has the 
 \end{enumerate}
 \end{theorem}
 
-Finally, to frame the boundary between additivity and non-additivity sharply, we record the exact positive complement.
+Finally, to understand the boundary between additivity and non-additivity for arbitrary finite direction sets $V \subset \R^2 \setminus \{0\}$ (including irrational cross-ratios and $m \ge 5$), we establish an exact classification of \emph{convex} ridge-function representations of Euclidean squares (i.e., $K = \{\sum_{i=1}^m g_i(\langle x, v_i \rangle) \le c\}$ with convex $g_i : \R \to \R \cup \{+\infty\}$, equivalently concave $f_i = -g_i : \R \to \R \cup \{-\infty\}$), together with the quadratic ellipsoid complement.
 
-\begin{theorem}[Positive Complement and Angular Contrast]
+\begin{theorem}[Exact Classification of Convex Ridge Representations of Squares and Positive Complement]
 \label{thm:positive}
-Let $V = \{v_1, \dots, v_m\} \subset \R^d \setminus \{0\}$ be any finite set of nonzero vectors.
+Let $V = \{v_1, \dots, v_m\} \subset \R^2 \setminus \{0\}$ be any finite set of nonzero vectors (arbitrary $m \ge 1$, rational or irrational).
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
-\item Every $V$-polytope $\{x \in \R^d : c_i \le \langle x, v_i \rangle \le d_i \text{ for all } i = 1, \dots, m\}$ is pointwise $V$-additive.
-\item Every convex body of the form $\{x \in \R^d : \sum_{i=1}^m \phi_i(\langle x, v_i \rangle) \le c\}$ (for arbitrary univariate functions $\phi_i : \R \to \R$) is pointwise $V$-additive.
-\item Every ellipsoid in $\R^d$ is pointwise $V$-additive whenever the rank-$1$ symmetric matrices $\{v_i v_i^\top\}_{i=1}^m$ span $\operatorname{Sym}^2(\R^d)$; in particular, in $\R^2$, every ellipse is pointwise $V$-additive for every set $V$ of $m \ge 3$ pairwise non-collinear directions.
-\item \textup{(Sharp angular contrast for squares under $V_4$.)} Under $V_4 = \{(1,0), (0,1), (2,1), (-1,2)\}$, a Euclidean square rotated by angle $\phi$ is pointwise $V_4$-additive at the four angles $\phi \in \{0, \arctan(1/2), \pi/4, \arctan(1/2) + \pi/4\} \pmod{\pi/2}$, whereas it is non-$V_4$-additive (both pointwise and almost everywhere) for every angle $\phi$ in the open arc $(0, \arctan(1/2)) \pmod{\pi/2}$.
+\item \textup{(Exact convex-ridge classification for squares under arbitrary $V$.)} Let $Q_\phi \subset \R^2$ be a Euclidean square with edge-normal angle $\phi \in [0, \pi/2)$. Assume that $V$ contains no vector parallel to an edge normal of $Q_\phi$. Then $Q_\phi$ admits a representation
+\[
+Q_\phi = \Bigl\{x \in \R^2 : \sum_{i=1}^m g_i(\langle x, v_i \rangle) \le c\Bigr\}
+\]
+with convex functions $g_i : \R \to \R \cup \{+\infty\}$ ($i = 1, \dots, m$) and $c \in \R$ \emph{if and only if} $V$ contains vectors parallel to both diagonal directions of $Q_\phi$ (angles $\phi + \pi/4$ and $\phi + 3\pi/4 \pmod{\pi}$).
+\item \textup{(Complete angular classification for convex $V_4$-ridge representations.)} For $V_4 = \{(1,0),\allowbreak (0,1),\allowbreak (2,1),\allowbreak (-1,2)\}$, a Euclidean square $Q_\phi$ admits a convex $V_4$-ridge representation \emph{if and only if}
+\[
+\phi \in \Bigl\{0,\ \arctan(1/2),\ \frac{\pi}{4},\ \arctan(1/2) + \frac{\pi}{4}\Bigr\} \pmod{\frac{\pi}{2}}.
+\]
+\item \textup{(Ellipsoids and elementary positive benchmarks.)} In any dimension $d \ge 2$, every ellipsoid in $\R^d$ is pointwise $V$-additive for any finite $V \subset \R^d \setminus \{0\}$ whose rank-$1$ symmetric matrices $\{v_i v_i^\top\}_{i=1}^m$ span $\operatorname{Sym}^2(\R^d)$; in particular, in $\R^2$, every ellipse is pointwise $V$-additive for every set $V$ of $m \ge 3$ pairwise non-collinear directions. As elementary benchmarks, every $V$-polytope $\{c_i \le \langle x, v_i \rangle \le d_i\ \forall i\}$ and every sublevel set $\{\sum_{i=1}^m \phi_i(\langle x, v_i \rangle) \le c\}$ are immediately pointwise $V$-additive.
 \end{enumerate}
 \end{theorem}
 
 \subsection{Context and Related Literature}
 \label{subsec:lit}
 
-The study of sets uniquely determined by projections originates with Lorentz \cite{Lorentz1949} and Ryser \cite{Ryser1957} for two coordinate directions. Fishburn, Lagarias, Reeds, and Shepp \cite{FLRS1990,FLRS1991} introduced additive sets in the continuous and discrete coordinate settings, proved the additive-set uniqueness principle, and constructed non-additive sets of uniqueness in $\R^d$ ($d \ge 3$) and on finite grids. Kemperman \cite{Kemperman1996} analyzed uniqueness in $[0,1]$-valued functions and marginals. For convex bodies, Gardner and McMullen \cite{GM1980} resolved Hammer's X-ray problem by proving that four directions suffice if and only if they are not affinely equivalent to four directions of a regular polygon; Gardner and Gritzmann \cite{GG1997} classified all rational cross-ratios of regular polygons via Conway and Jones \cite{CJ1976}, showing that precisely $15$ rational cross-ratios are exceptional, and investigated discrete tomography of convex lattice sets (see also \cite{Gardner2006,Daurat2005,BD2003,AlpersLarman2015}). Switching components and polynomial annihilators for discrete directions were systematically studied by Hajdu and Tijdeman \cite{HT2001}. To our knowledge, Daurat and Gardner's Problem~1.46 \cite{AIM2005} has remained open since 2005; our explicit zigzag family $(X_{a,b}^+(s), X_{a,b}^-(s))$ provides a direct, elementary, and completely constructive refutation across all negative-integer cross-ratios and all dimensions $d \ge 2$.
+Uniqueness of sets from parallel projections begins with Lorentz \cite{Lorentz1949} and Ryser \cite{Ryser1957} for two coordinate directions. Fishburn, Lagarias, Reeds, and Shepp \cite{FLRS1990,FLRS1991} introduced additive sets for coordinate projections in continuous and discrete spaces and constructed non-additive sets of uniqueness in $\R^d$ ($d \ge 3$) and on finite grids; Fishburn and Shepp \cite{FS1999} systematically developed additivity and uniqueness in integer lattices, and Kemperman \cite{Kemperman1996} analyzed uniqueness for $[0,1]$-valued functions with prescribed marginals. More recently, Brunetti, Dulio, and Peri \cite{BDP2013,BDP2014,BDP2015} characterized and constructed non-additive sets of uniqueness in finite grids and bounded subsets of $\Z^n$ for lattice direction sets.
 
-\section{Preliminaries: Ridge Functions, Switching Components, and the Fubini-Translation Obstruction}
+For convex bodies in $\R^2$, Gardner and McMullen \cite{GM1980} proved that four directions uniquely determine all planar convex bodies if and only if they are not affinely equivalent to four directions of a regular polygon. Gardner and Gritzmann \cite{GG1997} proved via Conway and Jones \cite[Theorem~7]{CJ1976} that the rational cross-ratios of four directions of a regular polygon form a finite exceptional set (its six-element $S_3$-orbits yield $15$ rational values in all), and applied this classification to convex lattice sets (see also \cite{Gardner2006,BD2003,Daurat2005}). Switching components, polynomial annihilators, and minimum switching cardinalities were studied by Hajdu and Tijdeman \cite{HT2001} and Alpers and Larman \cite{AlpersLarman2015}. Whereas the discrete tomography works \cite{FS1999,BDP2013,BDP2014,BDP2015} exhibit non-additive sets of uniqueness within finite grids or general bounded lattice sets, Daurat and Gardner's Problem~1.46 \cite{AIM2005} asks specifically whether every \emph{planar convex body} is $V_4$-additive. Our explicit family $(X_{a,b}^+(s), X_{a,b}^-(s))$ provides a direct, elementary, and quantitative refutation across both continuous convex bodies (polytopes, smooth real-analytic $\ell_{2p}$-balls, and open Hausdorff neighborhoods) and convex lattice sets, while Proposition~\ref{prop:rigidity} and Theorem~\ref{thm:positive} pinpoint the exact structural limits of both single-zigzag obstructions and convex ridge representations.
+
+\section{Preliminaries: Switching Components, the Fubini-Translation Obstruction, and Ball-Swap Stability}
 \label{sec:prelim}
 
-We begin by formalizing the general obstruction principle that turns any convexly separated finite switching component into pointwise non-additivity, almost-everywhere non-additivity, a quantitative $L^1$ lower bound against all additive measurable sets, and measurable X-ray non-uniqueness.
+We formalize the obstruction principle turning any convexly separated finite switching component into pointwise and almost-everywhere non-additivity (allowing extended-real functions $f_i : \R \to \R \cup \{-\infty\}$), a quantitative $L^1$ lower bound against all almost-everywhere additive measurable sets, and measurable X-ray non-uniqueness.
 
 \begin{definition}[Switching component]
 \label{def:switching}
@@ -214,8 +229,8 @@ Let $W = \{w_1, \dots, w_m\} \subset \R^d \setminus \{0\}$. A pair $(X^+, X^-)$ 
 \label{lem:fubini}
 Let $W = \{w_1, \dots, w_m\} \subset \R^d \setminus \{0\}$, let $(X^+, X^-)$ be a $W$-switching component in $\R^d$, and let $K \subset \R^d$ be a measurable set.
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
-\item If $X^+ \subset K$ and $X^- \cap K = \emptyset$, then $K$ is not pointwise $W$-additive for any arbitrary functions $f_1, \dots, f_m : \R \to \R$.
-\item Suppose there exists $r > 0$ such that the $2M$ open balls $\{B(z, r) : z \in X^+ \cup X^-\}$ are pairwise disjoint, $\bigcup_{p \in X^+} B(p, r) \subset K$, and $\bigcup_{q \in X^-} B(q, r) \subset \R^d \setminus K$. Then for every measurable set $A \subset \R^d$ that is almost-everywhere $W$-additive (for arbitrary, not necessarily measurable, functions $f_1, \dots, f_m : \R \to \R$),
+\item If $X^+ \subset K$ and $X^- \cap K = \emptyset$, then $K$ is not pointwise $W$-additive for any arbitrary extended-real functions $f_1, \dots, f_m : \R \to \R \cup \{-\infty\}$.
+\item Suppose there exists $r > 0$ such that the $2M$ open balls $\{B(z, r) : z \in X^+ \cup X^-\}$ are pairwise disjoint, $\bigcup_{p \in X^+} B(p, r) \subset K$, and $\bigcup_{q \in X^-} B(q, r) \subset \R^d \setminus K$. Then for every measurable set $A \subset \R^d$ that is almost-everywhere $W$-additive (for arbitrary, not necessarily measurable, functions $f_1, \dots, f_m : \R \to \R \cup \{-\infty\}$),
 \begin{equation}
 \label{eq:l1-bound}
 \vol_d(K \triangle A) \ge \omega_d r^d.
@@ -225,13 +240,13 @@ In particular, $K$ is not almost-everywhere $W$-additive.
 \end{lemma}
 
 \begin{proof}
-For (a), suppose toward a contradiction that $K = \{x \in \R^d : F(x) \ge 0\}$ where $F(x) := \sum_{i=1}^m f_i(\langle x, w_i \rangle)$. Because $X^+ \subset K$ and $X^- \cap K = \emptyset$, we have $F(p) \ge 0$ for every $p \in X^+$ and $F(q) < 0$ for every $q \in X^-$. Summing over the nonempty finite sets $X^+$ and $X^-$ gives $\sum_{p \in X^+} F(p) \ge 0 > \sum_{q \in X^-} F(q)$. On the other hand, the multiset equality for each $i \in \{1, \dots, m\}$ yields
+For (a), suppose toward a contradiction that $K = \{x \in \R^d : F(x) \ge 0\}$ where $F(x) := \sum_{i=1}^m f_i(\langle x, w_i \rangle)$ with $f_i : \R \to \R \cup \{-\infty\}$. Because $X^+ \subset K$, we have $F(p) \ge 0$ for every $p \in X^+$, which forces $f_i(\langle p, w_i \rangle) \in \R$ (finite) for every $i \in \{1, \dots, m\}$ and every $p \in X^+$. By the multiset equality of Definition~\ref{def:switching}, the values $\{f_i(\langle q, w_i \rangle) : q \in X^-\}$ coincide as a multiset with $\{f_i(\langle p, w_i \rangle) : p \in X^+\}$, so every $f_i(\langle q, w_i \rangle)$ is also finite and $F(q) \in \R$ with $F(q) < 0$ for all $q \in X^-$. Summing over the nonempty finite sets $X^+$ and $X^-$ yields
 \[
-\sum_{p \in X^+} F(p) = \sum_{i=1}^m \sum_{p \in X^+} f_i(\langle p, w_i \rangle) = \sum_{i=1}^m \sum_{q \in X^-} f_i(\langle q, w_i \rangle) = \sum_{q \in X^-} F(q),
+0 \le \sum_{p \in X^+} F(p) = \sum_{i=1}^m \sum_{p \in X^+} f_i(\langle p, w_i \rangle) = \sum_{i=1}^m \sum_{q \in X^-} f_i(\langle q, w_i \rangle) = \sum_{q \in X^-} F(q) < 0,
 \]
 a contradiction.
 
-For (b), let $A \subset \R^d$ be measurable and suppose there exists $A_0 = \{x \in \R^d : \sum_{i=1}^m f_i(\langle x, w_i \rangle) \ge 0\}$ (with arbitrary $f_i : \R \to \R$) and a measurable Lebesgue null set $N \subset \R^d$ such that $A \triangle A_0 \subset N$. Define the measurable null set
+For (b), let $A \subset \R^d$ be measurable and suppose there exist $A_0 = \{x \in \R^d : \sum_{i=1}^m f_i(\langle x, w_i \rangle) \ge 0\}$ (with arbitrary $f_i : \R \to \R \cup \{-\infty\}$) and a measurable Lebesgue null set $N \subset \R^d$ such that $A \triangle A_0 \subset N$. Define the measurable null set
 \[
 N' := \bigcup_{z \in X^+ \cup X^-} (N - z), \qquad \vol_d(N') \le 2M \vol_d(N) = 0.
 \]
@@ -249,7 +264,7 @@ Since $K \triangle A$ is measurable and the $2M$ balls $B(z, r) = z + B(0, r)$ a
 
 \begin{lemma}[Ball-Swap X-Ray Non-Uniqueness and Hausdorff Stability]
 \label{lem:ballswap}
-Under the hypotheses of Lemma~\ref{lem:fubini}(b), define the bounded measurable set
+Assume the hypotheses of Lemma~\ref{lem:fubini}(b), and assume in addition that $K \subset \R^d$ is bounded. Define the bounded measurable set
 \[
 E_r := \Bigl(K \setminus \bigcup_{p \in X^+} B(p, r)\Bigr) \cup \bigcup_{q \in X^-} B(q, r).
 \]
@@ -264,7 +279,7 @@ In dimension $d = 2$, this states that $E_r$ and $K$ have identical $1$-dimensio
 \end{lemma}
 
 \begin{proof}
-For (a), because the $2M$ balls $B(z, r)$ are pairwise disjoint with $B(p, r) \subset K$ ($p \in X^+$) and $B(q, r) \cap K = \emptyset$ ($q \in X^-$), we have $\mathbf{1}_{E_r} - \mathbf{1}_K = \sum_{q \in X^-} \mathbf{1}_{B(q, r)} - \sum_{p \in X^+} \mathbf{1}_{B(p, r)}$ everywhere on $\R^d$, giving $\vol_d(K \triangle E_r) = 2M \omega_d r^d$. For any hyperplane $H_{i,c} = \{x \in \R^d : \langle x, w_i \rangle = c\}$, the slice volume $\Haus^{d-1}(B(z, r) \cap H_{i,c})$ equals $\omega_{d-1} \max\bigl(0, r^2 - (c - \langle z, w_i \rangle)^2 / \|w_i\|_2^2\bigr)^{(d-1)/2}$, which depends on $z$ solely through $\langle z, w_i \rangle$. By the multiset equality of Definition~\ref{def:switching}, the positive and negative sums over $X^-$ and $X^+$ cancel identically.
+For (a), because $K$ is bounded and $X^-$ is finite, $E_r$ is bounded and measurable. Because the $2M$ balls $B(z, r)$ are pairwise disjoint with $B(p, r) \subset K$ ($p \in X^+$) and $B(q, r) \cap K = \emptyset$ ($q \in X^-$), we have $\mathbf{1}_{E_r} - \mathbf{1}_K = \sum_{q \in X^-} \mathbf{1}_{B(q, r)} - \sum_{p \in X^+} \mathbf{1}_{B(p, r)}$ everywhere on $\R^d$, giving $\vol_d(K \triangle E_r) = 2M \omega_d r^d$. For any hyperplane $H_{i,c} = \{x \in \R^d : \langle x, w_i \rangle = c\}$, the slice volume $\Haus^{d-1}(B(z, r) \cap H_{i,c})$ equals $\omega_{d-1} \max\bigl(0, r^2 - (c - \langle z, w_i \rangle)^2 / \|w_i\|_2^2\bigr)^{(d-1)/2}$, which depends on $z$ solely through $\langle z, w_i \rangle$. By the multiset equality of Definition~\ref{def:switching}, the positive and negative sums over $X^-$ and $X^+$ cancel identically.
 
 For (b), let $K' \in \mathcal{K}^d$ satisfy $d_H(K', K) = \varepsilon < \delta$. By the support-function characterization of the Hausdorff metric, $|h_{K'}(w) - h_K(w)| \le \varepsilon$ for every $w \in S^{d-1}$. For each $p \in X^+$, since $\overline{B}(p, \delta) \subset K$, we have $h_K(w) \ge \langle p, w \rangle + \delta$, and hence
 \[
@@ -273,19 +288,19 @@ h_{K'}(w) \ge h_K(w) - \varepsilon \ge \langle p, w \rangle + (\delta - \varepsi
 Because $K'$ is compact and convex, this implies $\overline{B}(p, \delta - \varepsilon) \subset K'$. For each $q \in X^-$, since $B(q, \delta) \cap K = \emptyset$, we have $\operatorname{dist}(q, K) \ge \delta$. Because $K' \subset K + \varepsilon \overline{B_2^d}$, every $x' \in K'$ lies at distance at most $\varepsilon$ from some $x \in K$, so $\|q - x'\|_2 \ge \|q - x\|_2 - \|x - x'\|_2 \ge \delta - \varepsilon$; hence $B(q, \delta - \varepsilon) \cap K' = \emptyset$.
 \end{proof}
 
-\section{Proof of Theorem~\ref{thm:universal-ab}: The Universal Two-Parameter Family}
+\section{Proof of Theorem~\ref{thm:universal-ab} and Zigzag Rigidity}
 \label{sec:universal}
 
-We prove Theorem~\ref{thm:universal-ab} first, since Theorem~\ref{thm:dg16} will then follow directly from $(a,b) = (2,2)$ together with refined calculations at $s = 1$.
+We prove Theorem~\ref{thm:universal-ab} first, and then establish the rigidity theorem (Proposition~\ref{prop:rigidity}) explaining why single-zigzag parallelogram switching components correspond precisely to negative-integer cross-ratios.
 
 \subsection{Explicit Four-Direction Bijections}
 \label{subsec:bijections}
 
-Fix $(a, b) \in \Z_{\ge 1}^2$, $N = ab$, and $s > 0$. Recall $x_0 = b(a(s+1)+1)$, $y_0 = a(b(s+1)-1)$, and the points $P_r, Q_r$ ($0 \le r < b$) and $R_j, S_j$ ($0 \le j < a$) from \eqref{eq:PQ-def} and \eqref{eq:RS-def}. Notice that $X_{a,b}^+(s)$ and $X_{a,b}^-(s)$ are centrally symmetric about the origin.
+Fix $(a, b) \in \Z_{\ge 1}^2$, $N = ab$, and $s \in \R$. Recall $x_0 = b(a(s+1)+1)$, $y_0 = a(b(s+1)-1)$, and the indexed points $P_r, Q_r$ ($0 \le r < b$) and $R_j, S_j$ ($0 \le j < a$) from \eqref{eq:PQ-def} and \eqref{eq:RS-def}.
 
 \begin{proposition}[Exact Four-Direction Projection Identities]
 \label{prop:bijections}
-For every $(a,b) \in \Z_{\ge 1}^2$ and every $s \in \R$, the four projection functionals $\pi_1(z) = z_1$, $\pi_2(z) = z_2$, $\pi_3(z) = a z_1 + z_2$, and $\pi_4(z) = -z_1 + b z_2$ satisfy the following identities:
+For every $(a,b) \in \Z_{\ge 1}^2$ and every $s \in \R$, the four projection functionals $\pi_1(z) = z_1$, $\pi_2(z) = z_2$, $\pi_3(z) = a z_1 + z_2$, and $\pi_4(z) = -z_1 + b z_2$ satisfy the following identities on the indexed families $\{(\pm P_r)_{r=0}^{b-1}, (\pm R_j)_{j=0}^{a-1}\}$ and $\{(\pm Q_r)_{r=0}^{b-1}, (\pm S_j)_{j=0}^{a-1}\}$:
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
 \item Direction $v_1 = (1,0)$:
 \[
@@ -306,11 +321,11 @@ For every $(a,b) \in \Z_{\ge 1}^2$ and every $s \in \R$, the four projection fun
 \pi_4(R_0) &= \pi_4(-Q_0), & \pi_4(P_r) &= \pi_4(-Q_{b-r}) \quad (1 \le r < b).
 \end{align*}
 \end{enumerate}
-Together with their antipodal negatives (using $\pi_i(-z) = -\pi_i(z)$), each of \textup{(i)} through \textup{(iv)} defines an explicit bijection between $X_{a,b}^+(s)$ and $X_{a,b}^-(s)$ preserving $\pi_i$.
+Together with their antipodal negatives (using $\pi_i(-z) = -\pi_i(z)$), each of \textup{(i)} through \textup{(iv)} pairs the two $2(a+b)$-element indexed families preserving $\pi_i$. Whenever $s > 0$, all $4(a+b)$ points are pairwise distinct (Proposition~\ref{prop:norm-dist}\textup{(i)}), so these pairings induce exact bijections between the disjoint sets $X_{a,b}^+(s)$ and $X_{a,b}^-(s)$.
 \end{proposition}
 
 \begin{proof}
-All identities are direct polynomial verifications (independently formalized universally over $\Z$ in Lean~4.36.0 in \texttt{DauratGardner.lean}, Theorems \texttt{dir1\_PQ} through \texttt{dir4\_P\_negQ}). We display the key cancellations explicitly:
+All identities are direct polynomial verifications (the integer-scaled rational case $s = p/q$ is formalized universally in Lean~4.36.0 in \texttt{DauratGardner.lean}, Theorems \texttt{dir1\_PQ} through \texttt{dir4\_P\_negQ}). We display the key cancellations explicitly:
 
 \emph{Direction $v_1$:} $\pi_1(P_r) = -x_0 + 2r = \pi_1(Q_r)$ is immediate. For $R_j$ and $-S_{a-1-j}$:
 \begin{align*}
@@ -333,7 +348,7 @@ since $2y_0 = 2ab(s+1) - 2a$.
 &= a(ab(s+1) - b) + ab(s+1) + a - 2(ab(s+1) + 1)j = \pi_3(-R_j).
 \end{align*}
 
-\emph{Direction $v_4$:} For $0 \le j < a - 1$, $R_{j+1} - S_j = (2b, 2)$ is orthogonal to $v_4 = (-1, b)$, giving $\pi_4(R_{j+1}) = \pi_4(S_j)$. At $j = a - 1$, $-P_0 - S_{a-1} = (x_0 - (-x_0 + 2ab(s+1)), -y_0 - (y_0 - 2ab(s+1) + 2(a-1))) = (2b, 2)$ is orthogonal to $v_4$, giving $\pi_4(-P_0) = \pi_4(S_{a-1})$. For $R_0$ and $-Q_0$, $R_0 - (-Q_0) = (2b - 2x_0, 2y_0 - 2ab(s+1) - 2as) = (-2ab(s+1), -2a(s+1))$ is orthogonal to $v_4$, giving $\pi_4(R_0) = \pi_4(-Q_0)$. Finally, for $1 \le r < b$:
+\emph{Direction $v_4$:} For $0 \le j < a - 1$, $R_{j+1} - S_j = (2b, 2)$ is orthogonal to $v_4 = (-1, b)$, giving $\pi_4(R_{j+1}) = \pi_4(S_j)$. At $j = a - 1$, $-P_0 - S_{a-1} = (2b, 2)$ is orthogonal to $v_4$, giving $\pi_4(-P_0) = \pi_4(S_{a-1})$. For $R_0$ and $-Q_0$, $R_0 - (-Q_0) = (-2ab(s+1), -2a(s+1))$ is orthogonal to $v_4$, giving $\pi_4(R_0) = \pi_4(-Q_0)$. Finally, for $1 \le r < b$:
 \begin{align*}
 \pi_4(P_r) &= (x_0 - 2r) + b\bigl(y_0 - 2a(s+1)r\bigr) = x_0 + b y_0 - 2\bigl(ab(s+1) + 1\bigr)r, \\
 \pi_4(-Q_{b-r}) &= \bigl(-x_0 + 2(b - r)\bigr) + b\bigl(-y_0 + 2as + 2a(s+1)(b - r)\bigr) \\
@@ -342,7 +357,7 @@ since $2y_0 = 2ab(s+1) - 2a$.
 using $2x_0 + 2b y_0 = 2b(a(s+1)+1) + 2ab(b(s+1)-1) = 2b + 2abs + 2ab^2(s+1)$.
 \end{proof}
 
-\subsection{Norm Separation, Pairwise Distance, and Optimal Ratio}
+\subsection{Norm Separation, Pairwise Distance, and Proof of Theorem~\ref{thm:universal-ab}}
 \label{subsec:norm-sep}
 
 \begin{proposition}[Exact Norm Coordinates and Pairwise Distances]
@@ -356,12 +371,13 @@ v(R_j) &= -M, & u(R_j) &= \left(1 - \frac{2j}{a}\right) M \in (-M, M], \label{eq
 u(Q_r) &= M + 2s, & |v(Q_r)| &< M + 2s, \label{eq:uv-Q} \\
 v(S_j) &= -(M + 2s), & |u(S_j)| &< M + 2s. \label{eq:uv-S}
 \end{align}
+In particular, all $4(a+b)$ points of $X_{a,b}^+(s) \cup X_{a,b}^-(s)$ are pairwise distinct.
 \item Every two distinct points $z, w \in X_{a,b}^+(s)$ satisfy $\|z - w\|_2 \ge 2$, and every two distinct points $z, w \in X_{a,b}^-(s)$ satisfy $\|z - w\|_2 \ge 2$.
 \item Every point $p \in X_{a,b}^+(s)$ satisfies $\overline{B}(p, \delta_{\mathrm{bdry}}) \subset Q_{a,b}'(s)$, and every point $q \in X_{a,b}^-(s)$ satisfies $B(q, \delta_{\mathrm{bdry}}) \cap Q_{a,b}'(s) = \emptyset$, where
 \[
 \delta_{\mathrm{bdry}}(a, b, s) := \min\!\left(\frac{as}{\sqrt{a^2(s+1)^2 + 1}},\ \frac{bs}{\sqrt{b^2(s+1)^2 + 1}}\right) < \frac{s}{s+1} < 1.
 \]
-In particular, for every $r \in (0, \delta_{\mathrm{bdry}}(a, b, s))$, all $4(a+b)$ open balls $\{B(z, r) : z \in X_{a,b}^+(s) \cup X_{a,b}^-(s)\}$ are pairwise disjoint, with all $2(a+b)$ plus-balls contained in $\inte(Q_{a,b}'(s))$ and all $2(a+b)$ minus-balls contained in $\R^2 \setminus Q_{a,b}'(s)$.
+In particular, for every $r \in (0, \delta_{\mathrm{bdry}}(a, b, s)]$, all $4(a+b)$ open balls $\{B(z, r) : z \in X_{a,b}^+(s) \cup X_{a,b}^-(s)\}$ are pairwise disjoint, with all $2(a+b)$ plus-balls contained in $\inte(Q_{a,b}'(s))$ and all $2(a+b)$ minus-balls contained in $\R^2 \setminus Q_{a,b}'(s)$.
 \end{enumerate}
 \end{proposition}
 
@@ -376,19 +392,19 @@ Since $0 \le r \le b - 1$, we have $-1 + 2/b \le 1 - 2r/b \le 1$, so $v(P_r) \in
 v(R_j) &= -\frac{-x_0 + 2b + 2b(s+1)j}{b} + (s+1)\bigl(y_0 - 2ab(s+1) + 2j\bigr) = -M, \\
 u(R_j) &= \left(1 - \frac{2j}{a}\right) M \in (-M, M].
 \end{align*}
-For $Q_r = P_r - (0, 2as)$, we immediately obtain $u(Q_r) = u(P_r) + 2s = M + 2s$ and $v(Q_r) = v(P_r) - 2a s(s+1)$, which decreases linearly in $r$. Checking the two endpoints $r = 0$ and $r = b - 1$:
+For $Q_r = P_r - (0, 2as)$, we obtain $u(Q_r) = u(P_r) + 2s = M + 2s$ and $v(Q_r) = v(P_r) - 2a s(s+1)$, which decreases strictly with $r$. Checking the two endpoints $r = 0$ and $r = b - 1$:
 \begin{align*}
 (M + 2s) - v(Q_0) &= 2s(as + a + 1) > 0, \\
 (M + 2s) + v(Q_{b-1}) &= \frac{2\bigl(ab(s+1) + bs + 1\bigr)}{b} > 0.
 \end{align*}
-Hence $|v(Q_r)| < M + 2s$ strictly for all $0 \le r < b$. Likewise, for $S_j = R_j + (2bs, 0)$, we have $v(S_j) = v(R_j) - 2s = -(M + 2s)$ and $u(S_j) = u(R_j) - 2bs(s+1)$, which decreases linearly in $j$ with endpoint margins
+Hence $|v(Q_r)| < M + 2s$ strictly for all $0 \le r < b$. Likewise, for $S_j = R_j + (2bs, 0)$, we have $v(S_j) = v(R_j) - 2s = -(M + 2s)$ and $u(S_j) = u(R_j) - 2bs(s+1)$, which decreases strictly with $j$ with endpoint margins
 \begin{align*}
 (M + 2s) - u(S_0) &= 2s(bs + b + 1) > 0, \\
 (M + 2s) + u(S_{a-1}) &= \frac{2\bigl(ab(s+1) + as + 1\bigr)}{a} > 0,
 \end{align*}
-giving $|u(S_j)| < M + 2s$ strictly for all $0 \le j < a$. Note that \eqref{eq:uv-P} through \eqref{eq:uv-S} immediately imply that all $4(a+b)$ points of $X_{a,b}^+(s) \cup X_{a,b}^-(s)$ are pairwise distinct.
+giving $|u(S_j)| < M + 2s$ strictly for all $0 \le j < a$. Pairwise distinctness of all $4(a+b)$ points follows immediately from \eqref{eq:uv-P} through \eqref{eq:uv-S}.
 
-\emph{Part (ii):} We bound Euclidean distances using single coordinate differences (since $\|z - w\|_2 \ge \max(|z_1 - w_1|, |z_2 - w_2|)$). Within $X_{a,b}^+(s)$, by central symmetry it suffices to check:
+\emph{Part (ii):} We bound Euclidean distances using single coordinate differences. Within $X_{a,b}^+(s)$, by central symmetry it suffices to check:
 \begin{itemize}[leftmargin=1.8em]
 \item Same edge: for $r' > r$, $x_1(P_{r'}) - x_1(P_r) = 2(r' - r) \ge 2$; for $j' > j$, $x_2(R_{j'}) - x_2(R_j) = 2(j' - j) \ge 2$.
 \item Opposite edges: for all $0 \le r, r' < b$,
@@ -402,15 +418,13 @@ x_2(-R_{j'}) - x_2(R_j) = 2ab(s+1) + 2a - 2(j + j') \ge 2a\bigl(b(s+1) - 1\bigr)
 \item Adjacent edges: for all $0 \le r < b$ and $0 \le j < a$,
 \begin{align*}
 x_1(R_j) - x_1(P_r) &= 2b + 2b(s+1)j - 2r \ge 2b - 2(b-1) = 2, \\
-x_2(-R_j) - x_2(P_r) &= \bigl(ab(s+1) + a - 2j\bigr) - \bigl(ab(s+1) - a - 2a(s+1)r\bigr) \\
-&= 2a - 2j + 2a(s+1)r \ge 2a - 2(a-1) = 2.
+x_2(-R_j) - x_2(P_r) &= 2a - 2j + 2a(s+1)r \ge 2a - 2(a-1) = 2.
 \end{align*}
 \end{itemize}
 Within $X_{a,b}^-(s)$, because $x_1(Q_r) = x_1(P_r)$ and $x_2(S_j) = x_2(R_j)$, the same-edge and opposite-edge bounds are identical ($\ge 2$ and $> 4$). For adjacent edges ($0 \le r < b$, $0 \le j < a$), we have
 \begin{align*}
 x_1(S_j) - x_1(Q_r) &= 2b(s+1)(j+1) - 2r \ge 2b(s+1) - 2(b-1) = 2bs + 2 > 2, \\
-x_1(-S_j) - x_1(Q_r) &= \bigl(x_0 - 2b(s+1)(j+1)\bigr) - (-x_0 + 2r) \\
-&\ge \bigl(x_0 - 2ab(s+1)\bigr) - (-x_0 + 2b - 2) = 2.
+x_1(-S_j) - x_1(Q_r) &= \bigl(x_0 - 2b(s+1)(j+1)\bigr) - (-x_0 + 2r) \ge 2.
 \end{align*}
 Thus every pair of distinct points within $X_{a,b}^+(s)$, and every pair of distinct points within $X_{a,b}^-(s)$, is separated by Euclidean distance at least $2$.
 
@@ -418,7 +432,7 @@ Thus every pair of distinct points within $X_{a,b}^+(s)$, and every pair of dist
 \[
 \min\!\left(\frac{s}{\|\nabla u\|_2},\ \frac{s}{\|\nabla v\|_2}\right) = \delta_{\mathrm{bdry}}(a, b, s) < \frac{s}{s+1} < 1,
 \]
-and the same lower bound holds for the distance from any point with $\max(|u|, |v|) \ge M + 2s$ to $Q_{a,b}'(s)$. In particular, for any $r \in (0, \delta_{\mathrm{bdry}}(a,b,s))$, we have $2r < 2$, so plus-balls are pairwise disjoint by part~(ii), minus-balls are pairwise disjoint by part~(ii), and plus-balls are disjoint from minus-balls because the former lie inside $\inte(Q_{a,b}'(s))$ and the latter lie inside $\R^2 \setminus Q_{a,b}'(s)$.
+and the same lower bound holds for the distance from any point with $\max(|u|, |v|) \ge M + 2s$ to $Q_{a,b}'(s)$. In particular, for any $r \in (0, \delta_{\mathrm{bdry}}(a,b,s)]$, we have $2r < 2$, so plus-balls are pairwise disjoint by part~(ii), minus-balls are pairwise disjoint by part~(ii), and plus-balls are disjoint from minus-balls because the former lie inside $\inte(Q_{a,b}'(s))$ and the latter lie inside $\R^2 \setminus Q_{a,b}'(s)$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:universal-ab}]
@@ -428,37 +442,102 @@ For part~(b), writing
 \[
 \frac{M(N, s)}{2s} = \frac{N(s+1)^2 + 1}{2s} = N + \frac{N s + (N+1)/s}{2},
 \]
-the AM-GM inequality $N s + (N+1)/s \ge 2\sqrt{N(N+1)}$ (equivalently, the exact identity $(Ns^2 + (N+1))^2 - 4N(N+1)s^2 = (Ns^2 - (N+1))^2 \ge 0$) shows that $M(N, s)/(2s)$ attains its unique minimum over $s > 0$ at $s_*(N) = \sqrt{(N+1)/N}$, yielding $\rho_{\max}(N) = 1 + (N + \sqrt{N(N+1)})^{-1}$. In particular, $\rho(N, s) \le \rho_{\max}(1) = \sqrt{2}$, so any real $q > \ln 2 / \ln \rho(N, s)$ automatically satisfies $q > 2 > 1$ as well as $\rho(N, s)^q > 2$, i.e., $(M + 2s)^q > 2 M^q$. By Proposition~\ref{prop:norm-dist}(i), every $p \in X_{a,b}^+(s)$ satisfies $|u(p)|^q + |v(p)|^q \le M^q + M^q = 2M^q < R_q^q$, while every $q' \in X_{a,b}^-(s)$ satisfies $|u(q')|^q + |v(q')|^q \ge (M + 2s)^q > R_q^q$. Since $(u, v)$ is an invertible linear map (its Jacobian determinant is $-M/(ab) \ne 0$) and $t \mapsto |t|^q$ is strictly convex for $q > 1$ (and polynomial when $q = 2p$ is an even integer), $\{|u(x)|^q + |v(x)|^q \le R_q^q\}$ is a strictly convex body (smooth and real-analytic when $q = 2p$) strictly separating $X_{a,b}^+(s)$ from $X_{a,b}^-(s)$.
+the AM-GM inequality $N s + (N+1)/s \ge 2\sqrt{N(N+1)}$ (equivalently, the exact identity $(Ns^2 + (N+1))^2 - 4N(N+1)s^2 = (Ns^2 - (N+1))^2 \ge 0$) shows that $M(N, s)/(2s)$ attains its unique minimum over $s > 0$ at $s_*(N) = \sqrt{(N+1)/N}$, yielding $\rho_{\max}(N) = 1 + (N + \sqrt{N(N+1)})^{-1}$. In particular, $\rho(N, s) \le \rho_{\max}(1) = \sqrt{2}$, so any real $q > \ln 2 / \ln \rho(N, s)$ automatically satisfies $q > 2 > 1$ as well as $\rho(N, s)^q > 2$, i.e., $(M + 2s)^q > 2 M^q$. By Proposition~\ref{prop:norm-dist}(i), every $p \in X_{a,b}^+(s)$ satisfies $|u(p)|^q + |v(p)|^q \le 2M^q < R_q^q$, while every $q' \in X_{a,b}^-(s)$ satisfies $|u(q')|^q + |v(q')|^q \ge (M + 2s)^q > R_q^q$. Since $(u, v)$ is an invertible linear map (with Jacobian determinant $-M/(ab) \ne 0$) and $t \mapsto |t|^q$ is strictly convex for $q > 1$ (and polynomial when $q = 2p$), $\{|u(x)|^q + |v(x)|^q \le R_q^q\}$ is a strictly convex body (smooth and real-analytic when $q = 2p$) strictly separating $X_{a,b}^+(s)$ from $X_{a,b}^-(s)$.
 
-For part~(c), let $K \in \mathcal{K}^2$ satisfy $d_H(K, Q_{a,b}'(s)) = \varepsilon < \delta_{\mathrm{bdry}}(a, b, s)$. By Lemma~\ref{lem:ballswap}(b) and Proposition~\ref{prop:norm-dist}(iii), for every $0 < r < \delta_{\mathrm{bdry}}(a, b, s) - \varepsilon$, all $4(a+b)$ open balls $B(z, r)$ ($z \in X_{a,b}^+(s) \cup X_{a,b}^-(s)$) are pairwise disjoint, with the plus-balls in $\inte(K)$ and the minus-balls in $\R^2 \setminus K$. Applying Lemma~\ref{lem:fubini} and Lemma~\ref{lem:ballswap}(a) yields pointwise and almost-everywhere non-additivity and measurable X-ray non-uniqueness in $U_{a,b}$. Taking $K = Q_{a,b}'(s)$ (so $\varepsilon = 0$) and letting $r \uparrow \delta_{\mathrm{bdry}}(a, b, s)$ in \eqref{eq:l1-bound} yields $\vol_2(Q_{a,b}'(s) \triangle A) \ge \pi \delta_{\mathrm{bdry}}(a, b, s)^2$.
+For part~(c), let $K \in \mathcal{K}^2$ satisfy $d_H(K, Q_{a,b}'(s)) = \varepsilon < \delta_{\mathrm{bdry}}(a, b, s)$, and set $r_K := \delta_{\mathrm{bdry}}(a, b, s) - \varepsilon > 0$. By Lemma~\ref{lem:ballswap}(b) and Proposition~\ref{prop:norm-dist}(iii), we have $B(p, r_K) \subset \inte(K)$ for all $p \in X_{a,b}^+(s)$ and $B(q, r_K) \subset \R^2 \setminus K$ for all $q \in X_{a,b}^-(s)$; since $2r_K < 2$, all $4(a+b)$ open balls $B(z, r_K)$ are pairwise disjoint. Applying Lemma~\ref{lem:fubini} and Lemma~\ref{lem:ballswap}(a) directly at $r = r_K$ yields pointwise and almost-everywhere non-additivity, measurable X-ray non-uniqueness in $U_{a,b}$, and $\vol_2(K \triangle A) \ge \pi (\delta_{\mathrm{bdry}}(a, b, s) - \varepsilon)^2$ (specializing to $\pi \delta_{\mathrm{bdry}}(a, b, s)^2$ at $\varepsilon = 0$).
 
-For part~(d), let $V = \{w_1, w_2, w_3, w_4\} \subset \R^2 \setminus \{0\}$ be any four-direction set whose projective cross-ratio orbit contains $-N$ for some integer $N \ge 4$. Choose any factorization $N = ab$ with $a, b \in \Z_{\ge 1}$ (for instance $(a, b) = (1, N)$, or a balanced factorization minimizing $a + b$). In $\mathbb{RP}^1$, the slopes of $V_{a,b}$ are $0, \infty, 1/a, -b$, whose cross-ratio is
+For part~(d), let $V = \{w_1, w_2, w_3, w_4\} \subset \R^2 \setminus \{0\}$ be any four-direction set whose projective cross-ratio orbit contains $-N$ for some integer $N \ge 1$. Choose any factorization $N = ab$ with $a, b \in \Z_{\ge 1}$. In $\mathbb{RP}^1$, the slopes of $V_{a,b}$ are $0, \infty, 1/a, -b$, whose cross-ratio is
 \[
-\CR(0, \infty; -b, 1/a) = \lim_{t \to \infty} \frac{(0 - (-b))(t - 1/a)}{(0 - 1/a)(t - (-b))} = -ab = -N.
+\CR(0, \infty; -b, 1/a) = \lim_{t \to \infty} \frac{(0 - (-b))(t - 1/a)}{(0 - 1/a)(t - (-b))} = -ab = -N,
 \]
-Hence its full six-element $S_3$ cross-ratio orbit is
+with six-element $S_3$ orbit
 \[
 \mathcal{O}(N) := \left\{-N,\ -\frac{1}{N},\ N+1,\ \frac{1}{N+1},\ \frac{N}{N+1},\ \frac{N+1}{N}\right\}.
 \]
-Because the projective linear group $\operatorname{PGL}_2(\R)$ acts transitively on ordered quadruples of distinct points in $\mathbb{RP}^1$ having the same cross-ratio, there exists an invertible linear map $T \in \operatorname{GL}_2(\R)$ sending the four lines spanned by $V_{a,b}$ onto the four lines spanned by $V$ (equivalently, $T^{-\top}$ maps $U_{a,b}$ onto $V^\perp$ up to nonzero scalars). Since convexity, $V$-additivity, and parallel X-ray uniqueness are invariant under invertible linear transformations, the linear images $T^{-\top}(Q_{a,b}'(s))$ and $T^{-\top}(B_{2p})$ establish all non-additivity and measurable non-uniqueness claims for $V$.
+Because $\operatorname{PGL}_2(\R)$ acts transitively on ordered quadruples of distinct points in $\mathbb{RP}^1$ having the same cross-ratio, there exists $T \in \operatorname{GL}_2(\R)$ mapping the four lines spanned by $V_{a,b}$ onto the four lines spanned by $V$. Setting $L := T^{-\top} \in \operatorname{GL}_2(\R)$, the map $L$ preserves convexity, maps $V_{a,b}$-additivity to $V$-additivity (since $\langle L x, T v_i \rangle = \langle x, v_i \rangle$), and maps $U_{a,b}$ onto $V^\perp$ up to nonzero scalars. Moreover, because $L$ is invertible, it is bi-Lipschitz for the Hausdorff metric on $\mathcal{K}^2$ ($d_H(K_1, K_2) \le \|L^{-1}\|_{\mathrm{op}} d_H(L(K_1), L(K_2))$), so the image of the open Hausdorff ball $\{K \in \mathcal{K}^2 : d_H(K, Q_{a,b}'(s)) < \delta_{\mathrm{bdry}}(a,b,s)\}$ under $L$ contains the nonempty open Hausdorff ball of radius $\delta_{\mathrm{bdry}}(a,b,s) / \|L^{-1}\|_{\mathrm{op}} > 0$ around $L(Q_{a,b}'(s))$. This establishes all non-additivity and measurable non-uniqueness claims for every integer $N \ge 1$.
 
-Finally, we verify that $V^\perp$ (equivalently $U_{a,b}$, which has the same cross-ratio orbit $\mathcal{O}(N)$) is a Gardner-McMullen uniqueness set for planar convex bodies whenever $N \ge 4$. By Gardner and McMullen \cite[Theorem~1]{GM1980}, four directions fail to determine all planar convex bodies among convex bodies if and only if they are affinely equivalent to four directions of lines joining vertices of a regular $n$-gon for some $n \ge 4$. By Gardner and Gritzmann \cite[Theorem~3.3]{GG1997} (proved via the classification of rational trigonometric sums by Conway and Jones \cite[Theorem~7]{CJ1976}; see also \cite[Theorem~1.2.17]{Gardner2006}), the only rational numbers that occur as the cross-ratio of four directions of any regular polygon form the $15$-element set
+Finally, when $N \ge 4$, we verify that $V^\perp$ (which has the same cross-ratio orbit $\mathcal{O}(N)$) is a Gardner-McMullen uniqueness set for planar convex bodies. By Gardner and McMullen \cite{GM1980}, four directions fail to determine all planar convex bodies if and only if they are affinely equivalent to four directions of lines joining vertices of a regular $n$-gon for some $n \ge 4$. By Gardner and Gritzmann \cite{GG1997} (via Conway and Jones \cite[Theorem~7]{CJ1976}; see also \cite[Chapter~2]{Gardner2006}), the rational numbers occurring as the cross-ratio of four directions of a regular polygon form the $15$-element set (the union of the $S_3$-orbits of $\{4/3, 3/2, 2, 3, 4\}$)
 \[
 \mathcal{F}_{\Q} = \left\{-1,\ 2,\ \tfrac{1}{2},\ -2,\ -\tfrac{1}{2},\ 3,\ \tfrac{1}{3},\ \tfrac{2}{3},\ \tfrac{3}{2},\ -3,\ -\tfrac{1}{3},\ 4,\ \tfrac{1}{4},\ \tfrac{3}{4},\ \tfrac{4}{3}\right\}.
 \]
 For every integer $N \ge 4$, we have $-N \le -4 < -3$, $-1/N \in [-1/4, 0)$, $N + 1 \ge 5 > 4$, $1/(N+1) \in (0, 1/5]$, $N/(N+1) \in [4/5, 1)$, and $(N+1)/N \in (1, 5/4]$, so $\mathcal{O}(N) \cap \mathcal{F}_{\Q} = \emptyset$. Therefore $V^\perp$ uniquely determines every planar convex body among all planar convex bodies.
 \end{proof}
 
-\begin{remark}[Minimal Switching Cardinality via Factorization]
+\subsection{Rigidity of Single-Zigzag Parallelogram Switching Components}
+\label{subsec:rigidity}
+
+Every four-direction set in $\R^2$ is $\operatorname{GL}_2(\R)$-equivalent to $V_\gamma := \{(1,0), (0,1), (1,1), (-1, \gamma)\}$ for some real $\gamma > 0$ (whose cross-ratio is $-\gamma$). The following rigidity theorem explains from first principles why our single-zigzag parallelogram family covers precisely the negative-integer cross-ratios $-N$.
+
+\begin{proposition}[Rigidity of $(K, L)$-Step Zigzag Switching Components]
+\label{prop:rigidity}
+Fix real $\gamma > 0$ and integers $K, L \ge 1$. Consider a centrally symmetric $(K, L)$-step parallelogram zigzag for $V_\gamma = \{(1,0), (0,1), (1,1), (-1, \gamma)\}$ determined by positive step parameters $\alpha_0, \dots, \alpha_{K-1} > 0$, $\sigma_0, \dots, \sigma_{K-1} > 0$, $\beta_0, \dots, \beta_{L-1} > 0$, and $\tau_0, \dots, \tau_{L-1} > 0$ via
+\begin{align*}
+Q_r &= P_r + (0, -\sigma_r) \quad (0 \le r < K), &
+P_{r+1} &= Q_r + \alpha_r (1, -1) \quad (0 \le r < K - 1), \\
+R_0 &= Q_{K-1} + \alpha_{K-1}(1, -1), &
+S_j &= R_j + (\tau_j, 0) \quad (0 \le j < L), \\
+R_{j+1} &= S_j + \beta_j(\gamma, 1) \quad (0 \le j < L - 1), &
+-P_0 &= S_{L-1} + \beta_{L-1}(\gamma, 1).
+\end{align*}
+Suppose the configuration satisfies the canonical four-direction pairing of Proposition~\ref{prop:bijections}:
+\begin{align*}
+\pi_1(R_j) &= \pi_1(-S_{L-1-j}) \quad (0 \le j < L), &
+\pi_2(P_r) &= \pi_2(-Q_{K-1-r}) \quad (0 \le r < K), \\
+\pi_3(P_0) &= \pi_3(S_0), &
+\pi_3(-R_j) &= \pi_3(S_{L-j}) \quad (1 \le j < L), \\
+\pi_4(R_0) &= \pi_4(-Q_0), &
+\pi_4(P_r) &= \pi_4(-Q_{K-r}) \quad (1 \le r < K),
+\end{align*}
+where $\pi_3(z) = z_1 + z_2$ and $\pi_4(z) = -z_1 + \gamma z_2$. Then necessarily:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item All step parameters along each edge are constant: $\alpha_r = \alpha$, $\sigma_r = \sigma$ ($0 \le r < K$) and $\beta_j = \beta$, $\tau_j = \tau$ ($0 \le j < L$).
+\item The cross-ratio parameter must be the positive integer $\gamma = K L$, with $\alpha = L \beta$ and $\tau = K \sigma$.
+\end{enumerate}
+Up to the affine rescaling $(x_1, x_2) \mapsto (x_1 / L, x_2)$ mapping $V_{KL}$ to $V_{L, K}$ and a single overall positive dilation, the resulting configuration is uniquely $(X_{L, K}^+(s), X_{L, K}^-(s))$ with $s = \sigma / \alpha > 0$.
+\end{proposition}
+
+\begin{proof}
+We prove $\tau_j = \tau$ and $\beta_j = \beta$ for all $0 \le j < L$ (trivial when $L = 1$). Assume $L \ge 2$. For every $1 \le j \le L - 1$, subtracting the $v_1$-equation $R_{j-1}^{(1)} + S_{L-j}^{(1)} = 0$ from $R_j^{(1)} + S_{L-1-j}^{(1)} = 0$ gives $(R_j^{(1)} - R_{j-1}^{(1)}) = (S_{L-j}^{(1)} - S_{L-1-j}^{(1)})$, i.e.,
+\begin{equation}
+\label{eq:rig-A}
+\tau_{j-1} + \gamma \beta_{j-1} = \tau_{L-j} + \gamma \beta_{L-1-j} \qquad (1 \le j \le L - 1).
+\end{equation}
+Next, subtracting $R_j^{(1)} + S_{L-1-j}^{(1)} = 0$ from the $v_3$-equation $\pi_3(R_j) + \pi_3(S_{L-j}) = 0$ (and using $S_m^{(2)} = R_m^{(2)}$ and $S_{L-j}^{(1)} - S_{L-1-j}^{(1)} = \tau_{L-j} + \gamma \beta_{L-1-j}$) yields
+\[
+R_j^{(2)} + R_{L-j}^{(2)} + \tau_{L-j} + \gamma \beta_{L-1-j} = 0 \qquad (1 \le j \le L - 1).
+\]
+Because $R_j^{(2)} + R_{L-j}^{(2)}$ is invariant under the involution $j \mapsto L - j$, replacing $j$ by $L - j$ yields
+\begin{equation}
+\label{eq:rig-B}
+\tau_{L-j} + \gamma \beta_{L-1-j} = \tau_j + \gamma \beta_{j-1} \qquad (1 \le j \le L - 1).
+\end{equation}
+Comparing \eqref{eq:rig-A} and \eqref{eq:rig-B} cancels $\gamma \beta_{j-1}$ immediately, giving $\tau_j = \tau_{j-1}$ for all $1 \le j \le L - 1$; hence $\tau_0 = \dots = \tau_{L-1} =: \tau$. Substituting $\tau_j = \tau$ back into \eqref{eq:rig-A} gives $\beta_{j-1} = \beta_{L-1-j}$ for all $1 \le j \le L - 1$. Moreover, if $L \ge 3$, subtracting consecutive $v_3$-equations $\pi_3(R_j) + \pi_3(S_{L-j}) = 0$ for $1 \le j \le L - 2$ gives $\tau + (\gamma + 1)\beta_j = \tau + (\gamma + 1)\beta_{L-1-j}$, i.e., $\beta_j = \beta_{L-1-j}$; combining with $\beta_{j-1} = \beta_{L-1-j}$ yields $\beta_0 = \beta_1 = \dots = \beta_{L-2}$. Finally, from $-P_0 = S_{L-1} + \beta_{L-1}(\gamma, 1)$ we have $\pi_3(P_0) + \pi_3(S_{L-1}) = -(\gamma + 1)\beta_{L-1}$, while $\pi_3(R_1) - \pi_3(S_0) = (\gamma + 1)\beta_0$ and $\pi_3(S_0) = \pi_3(P_0)$; therefore
+\[
+0 = \pi_3(R_1) + \pi_3(S_{L-1}) = \bigl(\pi_3(R_1) - \pi_3(S_0)\bigr) + \bigl(\pi_3(P_0) + \pi_3(S_{L-1})\bigr) = (\gamma + 1)(\beta_0 - \beta_{L-1}),
+\]
+whence $\beta_{L-1} = \beta_0$. Thus $\beta_0 = \dots = \beta_{L-1} =: \beta$ for all $L \ge 1$.
+
+By the completely dual calculation along the left edge (assuming $K \ge 2$): consecutive differences of $P_r^{(2)} + Q_{K-1-r}^{(2)} = 0$ give $\sigma_{r-1} + \alpha_{r-1} = \sigma_{K-r} + \alpha_{K-1-r}$ ($1 \le r \le K - 1$), while subtracting $\gamma(P_r^{(2)} + Q_{K-1-r}^{(2)}) = 0$ from $\pi_4(P_r) + \pi_4(Q_{K-r}) = 0$ gives $-P_r^{(1)} - P_{K-r}^{(1)} - \gamma(\alpha_{K-1-r} + \sigma_{K-r}) = 0$, whose invariance under $r \mapsto K - r$ yields $\alpha_{K-1-r} + \sigma_{K-r} = \alpha_{r-1} + \sigma_r$. Comparing gives $\sigma_0 = \dots = \sigma_{K-1} =: \sigma$ and $\alpha_{r-1} = \alpha_{K-1-r}$ ($1 \le r \le K - 1$). Consecutive differences of $\pi_4(P_r) + \pi_4(Q_{K-r}) = 0$ ($1 \le r \le K - 2$) give $\alpha_r = \alpha_{K-1-r}$, and at $r = 1$ the identity $0 = \pi_4(P_1) + \pi_4(Q_{K-1}) = (\pi_4(P_1) - \pi_4(Q_0)) - (\pi_4(R_0) - \pi_4(Q_{K-1})) + (\pi_4(R_0) + \pi_4(Q_0)) = (\gamma + 1)(\alpha_{K-1} - \alpha_0)$ forces $\alpha_{K-1} = \alpha_0$. Thus $\alpha_0 = \dots = \alpha_{K-1} =: \alpha$.
+
+Finally, evaluating the corner equations with constant step sizes gives:
+\begin{itemize}[leftmargin=1.8em]
+\item $R_0^{(1)} + S_{L-1}^{(1)} = (P_0^{(1)} + K\alpha) + (-P_0^{(1)} - \gamma\beta) = K\alpha - \gamma\beta = 0 \implies K\alpha = \gamma\beta$,
+\item $P_0^{(2)} + Q_{K-1}^{(2)} = P_0^{(2)} + (-P_0^{(2)} - L\beta + \alpha) = \alpha - L\beta = 0 \implies \alpha = L\beta$,
+\item $\pi_3(S_0 - P_0) = \tau - K\sigma = 0 \implies \tau = K\sigma$.
+\end{itemize}
+Substituting $\alpha = L\beta$ into $K\alpha = \gamma\beta$ forces $\gamma = KL \in \Z_{\ge 1}$. Setting $s := \sigma / \alpha > 0$ and applying the positive dilation by $2/\beta$ followed by the horizontal rescaling $(x_1, x_2) \mapsto (x_1 / L, x_2)$ recovers \eqref{eq:PQ-def} and \eqref{eq:RS-def} for $(a, b) = (L, K)$.
+\end{proof}
+
+\begin{remark}[Factorization and Switching Cardinality]
 \label{rem:factorization}
-For a fixed negative-integer cross-ratio $-N$ ($N \ge 4$), every factorization $N = ab$ produces a valid $4(a+b)$-point switching component. For $N = 4$, $(a, b) = (2, 2)$ yields $16$ points (whereas $(1, 4)$ yields $20$). In general, when $N = k^2$ is a perfect square, $(a, b) = (k, k)$ yields a $4$-fold rotationally symmetric $8k$-point switching component of size $8\sqrt{N}$, compared to $4(N+1)$ for prime $N$.
+For a fixed negative-integer cross-ratio $-N$ ($N \ge 4$), every factorization $N = ab$ produces a valid $4(a+b)$-point switching component. For $N = 4$, $(a, b) = (2, 2)$ yields $16$ points (matching the $16$-term support size of the fundamental $V_4$-annihilator polynomial $(1-x)(1-y)(x-y^2)(x^2 y - 1)$), whereas $(a, b) = (1, 4)$ yields $20$. In general, when $N = k^2$ is a perfect square, $(a, b) = (k, k)$ yields a $4$-fold rotationally symmetric $8k$-point switching component of size $8\sqrt{N}$, compared to $4(N+1)$ for prime $N$. For general bounds on the smallest switching components in discrete tomography, see Hajdu and Tijdeman \cite{HT2001} and Alpers and Larman \cite{AlpersLarman2015}.
 \end{remark}
 
-\section{Proof of Theorem~\ref{thm:dg16}: Exact Refutation of Daurat-Gardner Problem~1.46}
+\section{Proof of Theorem~\ref{thm:dg16}: Refutation of Daurat-Gardner Problem~1.46}
 \label{sec:dg16}
 
 \begin{proof}[Proof of Theorem~\ref{thm:dg16}]
-Specialize Theorem~\ref{thm:universal-ab} to $(a, b) = (2, 2)$, so $N = 4$ and $V_{2,2} = V_4 = \{(1,0), (0,1), (2,1), (-1,2)\}$. Notice that $V_4$ is self-orthogonal ($U_{2,2}$ and $V_4$ span the same four lines).
+Specialize Theorem~\ref{thm:universal-ab} to $(a, b) = (2, 2)$, so $N = 4$ and $V_{2,2} = V_4 = \{(1,0), (0,1), (2,1), (-1,2)\}$, which is self-orthogonal ($U_{2,2}$ and $V_4$ span the same four lines).
 
 \emph{Parts (a), (b), and (c):} At $s = 1$, every coordinate of $X_{2,2}^+(1)$ and $X_{2,2}^-(1)$ in \eqref{eq:PQ-def} and \eqref{eq:RS-def} is an even integer; dividing all coordinates by $2$ yields the exact $16$-point integer sets $X_4^+$ and $X_4^-$ stated in Theorem~\ref{thm:dg16}. Direct evaluation (Table~\ref{tab:dg16}) confirms:
 \begin{itemize}[leftmargin=1.8em]
@@ -466,13 +545,15 @@ Specialize Theorem~\ref{thm:universal-ab} to $(a, b) = (2, 2)$, so $N = 4$ and $
 \item On $X_4^+$, the pair $(|4x_1+x_2|, |-x_1+4x_2|)$ takes values in $\{(0,17), (17,0), (17,17)\}$, so $\max(|4x_1+x_2|, |-x_1+4x_2|) = 17$ and $(4x_1+x_2)^8 + (-x_1+4x_2)^8 \le 2 \cdot 17^8 = 13{,}951{,}514{,}882 < 15 \cdot 10^9$.
 \item On $X_4^-$, the pair $(|4x_1+x_2|, |-x_1+4x_2|)$ takes values in $\{(8,19), (9,19), (19,8), (19,9)\}$, so $\max(|4x_1+x_2|, |-x_1+4x_2|) = 19$ and $(4x_1+x_2)^8 + (-x_1+4x_2)^8 \ge 19^8 + 8^8 = 17{,}000{,}340{,}257 > 15 \cdot 10^9$.
 \end{itemize}
-Because $X_4^+ \cup X_4^- \subset \Z^2$ is scaled by $1/2$ from $X_{2,2}^+(1) \cup X_{2,2}^-(1)$, the boundary margin of $Q_4' = \{|4x_1+x_2| \le 18,\ |-x_1+4x_2| \le 18\}$ is $\tfrac{1}{2}\delta_{\mathrm{bdry}}(2,2,1) = 1/\sqrt{17}$, and direct inspection shows that the minimum pairwise Euclidean distance among all $16$ points of $X_4^+ \cup X_4^-$ is exactly $2$ (attained, for example, by $(-5,3)$ and $(-5,1)$), which exceeds $2/\sqrt{17}$. Applying Lemma~\ref{lem:fubini} and Lemma~\ref{lem:ballswap} (letting $r \uparrow 1/\sqrt{17}$) yields parts~(a), (b), and (c). Note also that for $B_8^{\mathrm{rot}}$, the exact $\ell_q$ threshold where $19^q + 8^q = 2 \cdot 17^q$ lies at $q_{\mathrm{exact}} \approx 6.1895 < 6.2319 \approx \ln 2 / \ln(19/17)$, so the even exponent $q = 6$ fails ($19^6 + 8^6 = 47{,}308{,}025 < 48{,}275{,}138 = 2 \cdot 17^6$) while $q = 8$ succeeds with a gap exceeding $3 \cdot 10^9$.
+Because $X_4^+ \cup X_4^- \subset \Z^2$ is scaled by $1/2$ from $X_{2,2}^+(1) \cup X_{2,2}^-(1)$, the boundary margin of $Q_4' = \{|4x_1+x_2| \le 18,\ |-x_1+4x_2| \le 18\}$ is $\tfrac{1}{2}\delta_{\mathrm{bdry}}(2,2,1) = 1/\sqrt{17}$, and direct inspection shows that the minimum pairwise Euclidean distance among all $16$ points of $X_4^+ \cup X_4^-$ is exactly $2$ (attained, for example, by $(-5,3)$ and $(-5,1)$), which exceeds $2/\sqrt{17}$. Applying Lemma~\ref{lem:fubini} and Lemma~\ref{lem:ballswap} directly at $r = 1/\sqrt{17}$ (and at $r = 1/\sqrt{17} - \varepsilon$ on the open Hausdorff ball) yields parts~(a), (b), and (c). Note also that for $B_8^{\mathrm{rot}}$, the exact $\ell_q$ threshold where $19^q + 8^q = 2 \cdot 17^q$ lies at $q_{\mathrm{exact}} \approx 6.1895 < 6.2319 \approx \ln 2 / \ln(19/17)$, so the even exponent $q = 6$ fails ($19^6 + 8^6 = 47{,}308{,}025 < 48{,}275{,}138 = 2 \cdot 17^6$) while $q = 8$ succeeds with a gap exceeding $3 \cdot 10^9$.
 
-\emph{Part (d):} For $(a, b) = (2, 2)$ and any $s > 0$, the two linear functionals $u(x_1, x_2) = -((s+1)x_1 + x_2/2)$ and $v(x_1, x_2) = -x_1/2 + (s+1)x_2$ have orthogonal gradients of equal Euclidean length $\sqrt{(s+1)^2 + 1/4}$. Hence the separating parallelogram $Q_{2,2}'(s) = \{\max(|u(x)|, |v(x)|) \le 4(s+1)^2 + 1 + s\}$ is a genuine Euclidean square whose normal direction $(2(s+1), 1)$ makes angle
+\emph{Part (d):} For $(a, b) = (2, 2)$ and any $s > 0$, the two linear functionals $u(x_1, x_2) = -((s+1)x_1 + x_2/2)$ and $v(x_1, x_2) = -x_1/2 + (s+1)x_2$ have orthogonal gradients of equal Euclidean length $\sqrt{(s+1)^2 + 1/4}$. Hence the separating parallelogram $Q_{2,2}'(s) = \{\max(|u(x)|, |v(x)|) \le 4(s+1)^2 + 1 + s\}$ is a genuine Euclidean square whose outer edge normal $(2(s+1), 1)$ makes angle
 \[
 \phi(s) = \arctan\!\left(\frac{1}{2(s+1)}\right)
 \]
-with the $x_1$-axis. As $s$ ranges over $(0, \infty)$, $2(s+1)$ ranges bijectively over $(2, \infty)$, so $\phi(s)$ ranges bijectively over the open interval $(0, \arctan(1/2))$. Because $V_4$-additivity and parallel X-ray uniqueness in $V_4$ are invariant under arbitrary translations, positive dilations, and $90^\circ$ rotations (as $V_4$ is invariant under $(x_1, x_2) \mapsto (-x_2, x_1)$ up to sign), every Euclidean square of any positive side length, any center, and any angle $\phi \in (0, \arctan(1/2)) \pmod{\pi/2}$ is non-$V_4$-additive (pointwise and almost everywhere) and fails measurable X-ray uniqueness in $V_4$.
+with the positive $x_1$-axis. As $s$ ranges over $(0, \infty)$, $2(s+1)$ ranges bijectively over $(2, \infty)$, so $\phi(s)$ ranges bijectively over the open interval $(0, \arctan(1/2))$. Because $V_4$-additivity and parallel X-ray uniqueness in $V_4$ are invariant under arbitrary translations, positive dilations, and $90^\circ$ rotations (as $V_4$ is invariant under $(x_1, x_2) \mapsto (-x_2, x_1)$ up to sign), every Euclidean square of any positive side length, any center, and any rotation angle $\phi \in (0, \arctan(1/2)) \pmod{\pi/2}$ is non-$V_4$-additive (pointwise and almost everywhere) and fails measurable X-ray uniqueness in $V_4$.
+
+\emph{Part (e):} Set $L_4 := Q_4' \cap \Z^2$. Because $Q_4'$ is a compact convex set, $L_4 = \conv(L_4) \cap \Z^2$ is a convex lattice set (direct enumeration in \texttt{verify/verify\_zero\_float.py} gives $|L_4| = 81$, with $L_4 \subset [-5, 5]^2$). Since the cross-ratio orbit $\mathcal{O}(4)$ is disjoint from $\mathcal{F}_{\Q}$, Gardner and Gritzmann \cite{GG1997} proved that $V_4$ uniquely determines every convex lattice set in $\Z^2$ among all convex lattice sets by its discrete X-rays. On the other hand, by part~(a), $X_4^+ \subset L_4$ and $X_4^- \cap L_4 = \emptyset$, so Lemma~\ref{lem:fubini}(a) applies verbatim on $\Z^2$ to rule out any $V_4$-additive representation of $L_4$ by arbitrary $f_1, \dots, f_4 : \Z \to \R \cup \{-\infty\}$. Moreover, the $81$-point lattice set $E_{\mathrm{disc}} := (L_4 \setminus X_4^+) \cup X_4^-$ differs from $L_4$ in $16$ points and has identical line sums to $L_4$ along every line orthogonal to $v_i \in V_4$.
 \end{proof}
 
 \begin{table}[ht]
@@ -527,70 +608,110 @@ Identify $\R^d = \R^2 \times \R^{d-2}$ so that $H = \R^2 \times \{0\}^{d-2}$, an
 
 Consider the convex polytope $K_d = Q_{a,b}'(s) \times [-1, 1]^{d-2} \in \mathcal{K}^d$ and abbreviate $\delta := \delta_{\mathrm{bdry}}(a, b, s) < 1$. For every $\tilde{p} = (p, 0) \in \widetilde{X}^+$ and every $(x, y) \in \overline{B}^d(\tilde{p}, \delta)$, we have $\|x - p\|_2 \le \delta$ (so $x \in Q_{a,b}'(s)$ by Proposition~\ref{prop:norm-dist}(iii)) and $\|y\|_\infty \le \|y\|_2 \le \delta < 1$ (so $y \in [-1, 1]^{d-2}$). Hence $\overline{B}^d(\tilde{p}, \delta) \subset K_d$. Conversely, for every $\tilde{q} = (q, 0) \in \widetilde{X}^-$ and every $(x, y) \in B^d(\tilde{q}, \delta)$, we have $\|x - q\|_2 < \delta$ and thus $x \notin Q_{a,b}'(s)$, so $B^d(\tilde{q}, \delta) \cap K_d = \emptyset$. Moreover, pairwise Euclidean distances within $\widetilde{X}^+$ and within $\widetilde{X}^-$ remain at least $2 > 2\delta$. Applying Lemma~\ref{lem:fubini} and Lemma~\ref{lem:ballswap} directly in $\R^d$ proves all claims for $K_d$ and for the open Hausdorff ball $\{K \in \mathcal{K}^d : d_H(K, K_d) < \delta\}$.
 
-For the smooth real-analytic strictly convex body $B_{d, 2p}$ ($p > \ln 2 / (2 \ln \rho(N, s))$), strict convexity follows because $(x, y) \mapsto (u(x), v(x), y_1, \dots, y_{d-2})$ is an invertible linear map on $\R^d$ and $t \mapsto t^{2p}$ is strictly convex on $\R$. Since $y = 0$ on $\widetilde{X}^+ \cup \widetilde{X}^-$, Theorem~\ref{thm:universal-ab}(b) shows that $\widetilde{X}^+ \subset \inte(B_{d, 2p})$ and $\widetilde{X}^- \subset \R^d \setminus B_{d, 2p}$, so there exists $r_0 > 0$ such that the $4(a+b)$ open $d$-balls $B^d(\tilde{z}, r_0)$ are pairwise disjoint with plus-balls in $\inte(B_{d, 2p})$ and minus-balls outside $B_{d, 2p}$. Lemma~\ref{lem:fubini} and Lemma~\ref{lem:ballswap}(a) then yield pointwise and almost-everywhere non-additivity and hyperplane X-ray non-uniqueness for $B_{d, 2p}$. Note that when $d \ge 3$, for any integer $m \ge 4$ we may choose $m$ pairwise non-collinear vectors $w_j$ by adding arbitrary distinct $H^\perp$-components to $v_1 \in H$ (e.g., $w_j = (1, 0, j, 0, \dots, 0)$ for $j = 5, \dots, m$).
+For the smooth real-analytic strictly convex body $B_{d, 2p}$ ($p > \ln 2 / (2 \ln \rho(N, s))$), strict convexity follows because $(x, y) \mapsto (u(x), v(x), y_1, \dots, y_{d-2})$ is an invertible linear map on $\R^d$ and $t \mapsto t^{2p}$ is strictly convex on $\R$. Since $y = 0$ on $\widetilde{X}^+ \cup \widetilde{X}^-$, Theorem~\ref{thm:universal-ab}(b) shows that $\widetilde{X}^+ \subset \inte(B_{d, 2p})$ and $\widetilde{X}^- \subset \R^d \setminus B_{d, 2p}$, so there exists $r_0 > 0$ such that the $4(a+b)$ open $d$-balls $B^d(\tilde{z}, r_0)$ are pairwise disjoint with plus-balls in $\inte(B_{d, 2p})$ and minus-balls outside $B_{d, 2p}$. Lemma~\ref{lem:fubini} and Lemma~\ref{lem:ballswap}(a) then yield pointwise and almost-everywhere non-additivity and hyperplane X-ray non-uniqueness for $B_{d, 2p}$. Note that when $d \ge 3$, for any integer $m \ge 1$ we may choose $m$ pairwise non-collinear vectors $w_j$ projecting onto the four lines of $V_{a,b}$ by adding distinct $H^\perp$-components (e.g., $w_j = (1, 0, j, 0, \dots, 0)$).
 
-\emph{Part (b):} Let $U_{a,b} \subset H \subset \R^d$ with $N = ab \ge 4$. First, suppose $K, K' \in \mathcal{K}^d$ are two convex bodies with identical $1$-dimensional parallel X-rays along all four directions in $U_{a,b}$. For every $y \in \R^{d-2}$, the $2$-dimensional slices $K_y := \{x \in \R^2 : (x, y) \in K\}$ and $K'_y := \{x \in \R^2 : (x, y) \in K'\}$ are compact convex subsets of $\R^2$ having identical $1$-dimensional parallel X-rays in $U_{a,b}$. Let $\Omega := \inte_{\R^{d-2}}(\pi_{H^\perp}(K))$, and pick an interior point $(x_0, y_0) \in \inte(K)$ with $B^d((x_0, y_0), \rho) \subset K$ for some $\rho > 0$. For any $y \in \Omega$, there exists $\lambda \in (0, 1)$ such that $y_1 := y_0 + \lambda^{-1}(y - y_0) \in \pi_{H^\perp}(K)$, so $(x_1, y_1) \in K$ for some $x_1 \in \R^2$; by convexity of $K$, the open disk $(1 - \lambda)B^2(x_0, \rho) + \lambda x_1$ lies inside $K_y$, whence $K_y$ has nonempty $2$-dimensional interior and $\vol_2(K_y) > 0$. Integrating the shared parallel X-ray along $u_1 \in U_{a,b}$ via Fubini's theorem yields $\vol_2(K'_y) = \vol_2(K_y) > 0$. Because a compact convex subset of $\R^2$ with positive area cannot lie in a proper affine subspace of $\R^2$, $K'_y$ also has nonempty $2$-dimensional interior, so both $K_y$ and $K'_y$ are planar convex bodies. By Theorem~\ref{thm:universal-ab}(d), $U_{a,b}$ is a Gardner-McMullen uniqueness set for planar convex bodies, and therefore $K_y = K'_y$ for every $y \in \Omega$. Since $\pi_{H^\perp}(\inte(K)) \subset \Omega$ and $K = \overline{\inte(K)}$, we conclude that
-\[
-K = \overline{\inte(K)} \subset \overline{\bigcup_{y \in \Omega} (K_y \times \{y\})} = \overline{\bigcup_{y \in \Omega} (K'_y \times \{y\})} \subset K'.
-\]
-Interchanging the roles of $K$ and $K'$ gives $K' \subset K$, whence $K = K'$. Thus $U_{a,b}$ uniquely determines every convex body in $\R^d$ among all convex bodies in $\R^d$.
+\emph{Part (b):} Let $U_{a,b} \subset H \subset \R^d$. When $N \ge 4$, the convex-body uniqueness of $U_{a,b}$ in $\R^d$ follows by $2$-dimensional slicing from the planar Gardner-McMullen theorem \cite{GM1980,GG1997,Gardner2006}: for completeness, if $K, K' \in \mathcal{K}^d$ share identical $1$-dimensional parallel X-rays along $U_{a,b}$, let $\Omega := \inte_{\R^{d-2}}(\pi_{H^\perp}(K))$ and pick $(x_0, y_0) \in \inte(K)$ with $B^d((x_0, y_0), \rho) \subset K$. For every $y \in \Omega$, choosing $\lambda \in (0, 1)$ with $y_1 := y_0 + \lambda^{-1}(y - y_0) \in \pi_{H^\perp}(K)$ and $(x_1, y_1) \in K$ yields $(1-\lambda)B^2(x_0, \rho) + \lambda x_1 \subset K_y := \{x \in \R^2 : (x, y) \in K\}$, so $\vol_2(K_y) > 0$. Integrating the shared parallel X-ray along $u_1 \in U_{a,b}$ via Fubini's theorem gives $\vol_2(K'_y) = \vol_2(K_y) > 0$, whence both $K_y$ and $K'_y$ are planar convex bodies and therefore $K_y = K'_y$ by Theorem~\ref{thm:universal-ab}(d). Since $\pi_{H^\perp}(\inte(K)) \subset \Omega$ and $K = \overline{\inte(K)}$, we get $K \subset \overline{\bigcup_{y \in \Omega}(K_y \times \{y\})} = \overline{\bigcup_{y \in \Omega}(K'_y \times \{y\})} \subset K'$, and symmetrically $K' \subset K$.
 
-On the other hand, for any $r \in (0, \delta_{\mathrm{bdry}}(a, b, s))$, consider the ball-swap set $E_{d, r}$ from Theorem~\ref{thm:all-dim}(b). Clearly $\vol_d(K_d \triangle E_{d, r}) = 4(a+b)\omega_d r^d > 0$. Fix any $u_i \in U_{a,b} \subset H$ (orthogonal to $v_i \in V_{a,b} \subset H$) and any line $L = (x_0, y_0) + \R u_i$ in $\R^d$ parallel to $u_i$. For any $\tilde{z} = (z, 0) \in \widetilde{X}^+ \cup \widetilde{X}^-$, the $1$-dimensional chord length $\Haus^1(B^d(\tilde{z}, r) \cap L)$ equals
+On the other hand, for every $N \ge 1$ and every $r \in (0, \delta_{\mathrm{bdry}}(a, b, s))$, consider the bounded measurable set $E_{d, r}$ from Theorem~\ref{thm:all-dim}(b). Clearly $\vol_d(K_d \triangle E_{d, r}) = 4(a+b)\omega_d r^d > 0$. Fix any $u_i \in U_{a,b} \subset H$ (orthogonal to $v_i \in V_{a,b} \subset H$) and any line $L = (x_0, y_0) + \R u_i$ in $\R^d$ parallel to $u_i$. For any $\tilde{z} = (z, 0) \in \widetilde{X}^+ \cup \widetilde{X}^-$, the $1$-dimensional chord length $\Haus^1(B^d(\tilde{z}, r) \cap L)$ equals
 \[
 2 \sqrt{\max\!\left(0,\ r^2 - \|y_0\|_2^2 - \frac{\langle x_0 - z, v_i \rangle^2}{\|v_i\|_2^2}\right)},
 \]
 which depends on $z$ exclusively through $\langle z, v_i \rangle$. By Proposition~\ref{prop:bijections}, the sums over $\widetilde{X}^+$ and $\widetilde{X}^-$ cancel identically on every line $L$ parallel to $u_i$, so $E_{d, r}$ and $K_d$ have identical $1$-dimensional parallel X-rays in all four directions of $U_{a,b}$.
 \end{proof}
 
-\section{Proof of Theorem~\ref{thm:positive}: Positive Complement and Angular Contrast}
+\section{Proof of Theorem~\ref{thm:positive}: Convex-Ridge Classification and Positive Complement}
 \label{sec:positive}
 
 \begin{proof}[Proof of Theorem~\ref{thm:positive}]
-\emph{Part (a):} For each $i \in \{1, \dots, m\}$, set $f_i(t) := 0$ if $c_i \le t \le d_i$ and $f_i(t) := -1$ otherwise. Then $\sum_{i=1}^m f_i(\langle x, v_i \rangle) \ge 0$ if and only if every term vanishes, i.e., $c_i \le \langle x, v_i \rangle \le d_i$ for all $i$.
+\emph{Part (a):} The ``if'' direction is immediate: if $V$ contains two vectors $v_j, v_k$ aligned with the two orthogonal diagonal directions of $Q_\phi$, then after an affine isometry identifying $Q_\phi = [-1, 1]^2$ with $v_j = c_j(1, 1)$ and $v_k = c_k(1, -1)$ ($c_j, c_k \ne 0$), the convex ridge functions $g_j(t) := |t / c_j|$ and $g_k(t) := |t / c_k|$ (and $g_i \equiv 0$ for $i \notin \{j, k\}$) satisfy
+\[
+g_j(\langle x, v_j \rangle) + g_k(\langle x, v_k \rangle) = |x_1 + x_2| + |x_1 - x_2| = 2\max(|x_1|, |x_2|) \le 2 \iff x \in [-1, 1]^2.
+\]
 
-\emph{Part (b):} Setting $f_1(t) := c - \phi_1(t)$ and $f_i(t) := -\phi_i(t)$ for $i \ge 2$ yields $\sum_{i=1}^m f_i(\langle x, v_i \rangle) = c - \sum_{i=1}^m \phi_i(\langle x, v_i \rangle) \ge 0$ if and only if $\sum_{i=1}^m \phi_i(\langle x, v_i \rangle) \le c$.
+For the ``only if'' direction, apply a rigid motion and positive scaling so that $Q_\phi = [-1, 1]^2$ (convexity of $g_i$ and angles between directions are preserved). Write the rotated directions as $v_i = (p_i, q_i) \in \R^2 \setminus \{0\}$ ($i = 1, \dots, m$). The hypothesis that $V$ contains no edge normal of $Q_\phi$ states precisely that $p_i \ne 0$ and $q_i \ne 0$ for every $i \in \{1, \dots, m\}$. Suppose toward a contradiction that $V$ does not contain both diagonal directions $(1, 1)$ and $(1, -1)$ (after reflecting $x_2 \mapsto -x_2$ if needed, assume no $v_i$ is parallel to $(1, -1)$), and that $[-1, 1]^2 = \{x \in \R^2 : h(x) \le c\}$, where $h(x) := \sum_{i=1}^m g_i(\langle x, v_i \rangle)$ with convex $g_i : \R \to \R \cup \{+\infty\}$.
+
+Set $L_i := |p_i| + |q_i| > 0$. Because $[-1, 1]^2 \subset \{h \le c\} \subset \dom(h)$, the projection image $[-L_i, L_i] = \langle [-1, 1]^2, v_i \rangle$ is contained in $\dom(g_i)$ for every $i$, so each convex function $g_i$ is finite and continuous on the open interval $(-L_i, L_i)$. Consider any point $x = (x_1, 1)$ on the open top edge $E_{\mathrm{top}}^\circ := (-1, 1) \times \{1\}$. Since $|x_1| < 1$ and $p_i \ne 0$, we have $|\langle x, v_i \rangle| = |p_i x_1 + q_i| \le |p_i|\,|x_1| + |q_i| < |p_i| + |q_i| = L_i$ for every $i$; hence $h$ is finite and continuous on a neighborhood of $E_{\mathrm{top}}^\circ$. Because $h(x_1, 1) \le c$ and $h(x_1, 1 + \varepsilon) > c$ for all $\varepsilon > 0$, continuity gives $h \equiv c$ on $E_{\mathrm{top}}^\circ$. By the same argument (using $p_i \ne 0$ and $q_i \ne 0$), $h \equiv c$ on all four open edges $E_{\mathrm{top}}^\circ$, $E_{\mathrm{bot}}^\circ := (-1, 1) \times \{-1\}$, $E_{\mathrm{right}}^\circ := \{1\} \times (-1, 1)$, and $E_{\mathrm{left}}^\circ := \{-1\} \times (-1, 1)$.
+
+For any $x, y \in E_{\mathrm{top}}^\circ$ and $\lambda \in (0, 1)$, convexity of each $g_i$ yields
+\[
+c = h(\lambda x + (1 - \lambda) y) = \sum_{i=1}^m g_i\bigl(\langle \lambda x + (1-\lambda)y, v_i \rangle\bigr) \le \sum_{i=1}^m \bigl(\lambda g_i(\langle x, v_i \rangle) + (1-\lambda) g_i(\langle y, v_i \rangle)\bigr) = c.
+\]
+Thus equality holds in every summand, so each $g_i$ is affine on the open interval $I_{i,\mathrm{top}} := \langle E_{\mathrm{top}}^\circ, v_i \rangle = (-|p_i| + q_i, |p_i| + q_i)$. By the exact same reasoning, each $g_i$ is affine on $I_{i,\mathrm{bot}} = (-|p_i| - q_i, |p_i| - q_i)$, $I_{i,\mathrm{right}} = (p_i - |q_i|, p_i + |q_i|)$, and $I_{i,\mathrm{left}} = (-p_i - |q_i|, -p_i + |q_i|)$.
+
+Now consider any $i$ with $|p_i| \ne |q_i|$:
+\begin{itemize}[leftmargin=1.8em]
+\item If $|p_i| > |q_i|$, then $I_{i,\mathrm{top}} \cap I_{i,\mathrm{bot}} = (-|p_i| + |q_i|, |p_i| - |q_i|) \ne \emptyset$ and $I_{i,\mathrm{top}} \cup I_{i,\mathrm{bot}} = (-L_i, L_i)$. Since two affine functions agreeing on a nonempty open interval coincide, $g_i$ is affine on all of $(-L_i, L_i)$.
+\item If $|q_i| > |p_i|$, then $I_{i,\mathrm{left}} \cap I_{i,\mathrm{right}} = (-|q_i| + |p_i|, |q_i| - |p_i|) \ne \emptyset$ and $I_{i,\mathrm{left}} \cup I_{i,\mathrm{right}} = (-L_i, L_i)$, so again $g_i$ is affine on all of $(-L_i, L_i)$.
+\end{itemize}
+Because no $v_i$ is parallel to $(1, -1)$, every index $i$ with $|p_i| = |q_i|$ satisfies $v_i \parallel (1, 1)$. Define the open neighborhood $U := \{x \in \R^2 : |\langle x, v_i \rangle| < L_i \text{ for all } i = 1, \dots, m\}$, which contains $(-1, 1)^2$ and all four open edges $E_{\mathrm{top}}^\circ, E_{\mathrm{bot}}^\circ, E_{\mathrm{left}}^\circ, E_{\mathrm{right}}^\circ$. Grouping the indices with $v_i \parallel (1, 1)$ (if any) into a single convex function $G_+(x_1 + x_2) := \sum_{v_i \parallel (1,1)} g_i(\langle x, v_i \rangle)$, we obtain that $G_+$ is continuous on $(-2, 2)$ and affine on $(0, 2)$ (with slope $s_+$) and on $(-2, 0)$ (with slope $s_-$), while all other summands are affine on their full projection intervals $(-L_i, L_i)$. Thus on $U$,
+\[
+h(x_1, x_2) = \alpha x_1 + \beta x_2 + \gamma + G_+(x_1 + x_2).
+\]
+On $E_{\mathrm{top}}^\circ = (-1, 1) \times \{1\}$, $x_1 + x_2 = x_1 + 1 \in (0, 2)$, so $h(x_1, 1) \equiv c$ forces $\alpha + s_+ = 0$. On $E_{\mathrm{bot}}^\circ = (-1, 1) \times \{-1\}$, $x_1 + x_2 = x_1 - 1 \in (-2, 0)$, so $h(x_1, -1) \equiv c$ forces $\alpha + s_- = 0$. Therefore $s_+ = s_- = -\alpha$, whence $G_+$ is affine on all of $(-2, 2)$ and $h(x_1, x_2) = \alpha' x_1 + \beta' x_2 + \gamma'$ is a single affine function on $U$. Since $h \equiv c$ on both $E_{\mathrm{top}}^\circ$ and $E_{\mathrm{bot}}^\circ$, we get $\alpha' = \beta' = 0$ and $\gamma' = c$, so $h \equiv c$ on $U$. Because $(0, 1) \in E_{\mathrm{top}}^\circ \subset U$ and $U$ is open, we have $(0, 1 + \varepsilon) \in U$ and hence $h(0, 1 + \varepsilon) = c$ for all sufficiently small $\varepsilon > 0$, contradicting $(0, 1 + \varepsilon) \notin [-1, 1]^2 = \{h \le c\}$.
+
+\emph{Part (b):} Under $V_4 = \{(1,0), (0,1), (2,1), (-1,2)\}$, the edge-normal angles of $V_4$ are $0$ and $\arctan(1/2) \pmod{\pi/2}$, where $Q_\phi$ is a $V_4$-polytope and hence convex $V_4$-ridge representable (using convex slab indicators $g_i(t) = 0$ on $[c_i, d_i]$ and $+\infty$ outside). For every other angle $\phi \in (0, \pi/2) \setminus \{\arctan(1/2)\}$, $V_4$ contains no edge normal of $Q_\phi$; by part~(a), $Q_\phi$ admits a convex $V_4$-ridge representation if and only if $V_4$ contains both diagonals of $Q_\phi$, which occurs precisely at $\phi = \pi/4$ (diagonals $(1,0), (0,1)$) and $\phi = \arctan(1/2) + \pi/4$ (diagonals $(2,1), (-1,2)$) modulo $\pi/2$.
 
 \emph{Part (c):} An arbitrary ellipsoid in $\R^d$ has the form $E = \{x \in \R^d : c + \langle b, x \rangle - x^\top A x \ge 0\}$ for a positive definite matrix $A \in \operatorname{Sym}^2(\R^d)$, $b \in \R^d$, and $c \in \R$. If $\{v_i v_i^\top\}_{i=1}^m$ spans $\operatorname{Sym}^2(\R^d)$, then $A = \sum_{i=1}^m \alpha_i v_i v_i^\top$ for some $\alpha_i \in \R$, and since $\{v_i\}_{i=1}^m$ necessarily spans $\R^d$ (otherwise any nonzero $w \perp \operatorname{span}(V)$ would satisfy $w^\top v_i v_i^\top w = 0$ for all $i$, contradicting $w^\top I_d w > 0$), we also have $b = \sum_{i=1}^m \beta_i v_i$ for some $\beta_i \in \R$. Defining $f_1(t) := c + \beta_1 t - \alpha_1 t^2$ and $f_i(t) := \beta_i t - \alpha_i t^2$ ($i \ge 2$) represents $E$ as $\{\sum_{i=1}^m f_i(\langle x, v_i \rangle) \ge 0\}$. In $\R^2$, let $v_1, v_2, v_3 \in \R^2 \setminus \{0\}$ be three pairwise non-collinear vectors; writing $v_i = (p_i, q_i)$, the $3 \times 3$ matrix with rows $(p_i^2, 2 p_i q_i, q_i^2)$ has determinant
 \[
 2 \det\begin{pmatrix} p_1^2 & p_1 q_1 & q_1^2 \\ p_2^2 & p_2 q_2 & q_2^2 \\ p_3^2 & p_3 q_3 & q_3^2 \end{pmatrix}
-= 2(p_1 q_2 - p_2 q_1)(p_2 q_3 - p_3 q_2)(p_3 q_1 - p_1 q_3) \ne 0,
+= -2(p_1 q_2 - p_2 q_1)(p_2 q_3 - p_3 q_2)(p_3 q_1 - p_1 q_3) \ne 0,
 \]
-so $\{v_i v_i^\top\}_{i=1}^3$ spans $\operatorname{Sym}^2(\R^2)$ (explicitly for $v_1=(1,0), v_2=(0,1), v_3=(2,1)$, we have $Ax_1^2 + Bx_1 x_2 + C x_2^2 = (A - B)x_1^2 + (C - B/4)x_2^2 + (B/4)(2x_1 + x_2)^2$).
-
-\emph{Part (d):} Under $V_4 = \{(1,0), (0,1), (2,1), (-1,2)\}$, any square at angle $\phi \equiv 0 \pmod{\pi/2}$ is a $V_4$-polytope $\{|x_1 - c_1| \le R,\ |x_2 - c_2| \le R\}$, and any square at angle $\phi \equiv \arctan(1/2) \pmod{\pi/2}$ is a $V_4$-polytope $\{|2x_1 + x_2 - c_3| \le R,\ |-x_1 + 2x_2 - c_4| \le R\}$, both pointwise $V_4$-additive by part~(a). Any square at angle $\phi \equiv \pi/4 \pmod{\pi/2}$ has the form $\{|x_1 - c_1| + |x_2 - c_2| \le R\}$, and any square at angle $\phi \equiv \arctan(1/2) + \pi/4 \pmod{\pi/2}$ has the form $\{|2x_1 + x_2 - c_3| + |-x_1 + 2x_2 - c_4| \le R\}$, both pointwise $V_4$-additive by part~(b). Combining this with Theorem~\ref{thm:dg16}(d) yields the stated angular contrast.
+so $\{v_i v_i^\top\}_{i=1}^3$ spans $\operatorname{Sym}^2(\R^2)$ (explicitly for $v_1=(1,0), v_2=(0,1), v_3=(2,1)$, $Ax_1^2 + Bx_1 x_2 + C x_2^2 = (A - B)x_1^2 + (C - B/4)x_2^2 + (B/4)(2x_1 + x_2)^2$). Finally, the elementary benchmark claims are immediate: a $V$-polytope uses $f_i(t) = 0$ on $[c_i, d_i]$ and $-1$ (or $-\infty$) outside, while $\{\sum_{i=1}^m \phi_i(\langle x, v_i \rangle) \le c\}$ uses $f_1(t) = c - \phi_1(t)$ and $f_i(t) = -\phi_i(t)$ ($i \ge 2$).
 \end{proof}
 
 \section{Computational and Formal Verification}
 \label{sec:verification}
 
-Every algebraic identity, exact constant, numerical threshold, and universally quantified structural theorem in this paper is independently verified across four layers in the accompanying open-source repository
+To ensure complete transparency between machine-checked discrete/algebraic results and analytic paper proofs, Table~\ref{tab:verif} maps each component of the paper to its verification method in the accompanying open-source MIT repository:
 \begin{center}
 \url{https://github.com/lluiseriksson/daurat-gardner-nonadditive-convex-bodies}
 \end{center}
-as summarized below:
+The repository provides four automated verification layers:
 \begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
-\item \textbf{Zero-float exact rational verification} (\texttt{verify/verify\_zero\_float.py}): Audited by an AST check to contain $(0, 0, 0)$ float literals, \texttt{float()} calls, and floating-point imports. It verifies the $16$-point Daurat-Gardner configuration, all exact constants ($17, 18, 19$, $2 \cdot 17^8 = 13{,}951{,}514{,}882$, $19^8 + 8^8 = 17{,}000{,}340{,}257$, $\ell_6$ failure, $\ell_7$ success, $24$-point polynomial factorization), $216$ instances of the universal $(a, b, s)$ family ($1 \le a, b \le 6$, six rational values of $s > 0$), all pairwise distance squared bounds $\ge 4$, the AM-GM identity, the $d$-dimensional lifting for $d \in \{2, 3, 4, 5, 10\}$, and the positive complements.
-\item \textbf{High-precision numerical audit} (\texttt{verify/hp\_check.py}): Verifies to $55$ decimal digits in \texttt{mpmath} the optimal ratio $\rho_{\max}(N)$, the $\ell_q$ threshold $q_{\mathrm{exact}} \approx 6.189477604433723492 < 6.2319013047040626325 = \ln 2 / \ln(19/17)$, continuous angular coverage of $(0, \arctan(1/2))$, and the exclusion of all integers $N \ge 4$ from regular $n$-gon cross-ratios for $n \le 48$.
-\item \textbf{Adversarial test suite} (\texttt{tests/test\_verification.py}): Verified under \texttt{pytest -W error}, including negative controls confirming that any unit lattice perturbation of $X_4^+$ breaks at least three direction multisets, that $\ell_6$-balls and negative parameters $s \in (-1, 0)$ fail separation, and that $0^\circ$ squares, $45^\circ$ squares, and disks are explicitly $V_4$-additive.
-\item \textbf{Lean~4.36.0 \texttt{Init}-only formalization:} Contained in \nolinkurl{lean/DauratGardner.lean} and \nolinkurl{lean/AuditAxioms.lean}, compiling with \nolinkurl{-DwarningAsError=true}, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, and axioms strictly contained in $\{\texttt{propext}, \texttt{Quot.sound}\}$ (zero \nolinkurl{Classical.choice}). It formalizes $21$ audited theorems, including all four universal direction bijections, universal ridge-sum cancellation (\nolinkurl{universal_ridge_sum_eq}), the universally quantified non-additivity theorem for all $a, b, p, q \ge 1$ (\nolinkurl{universal_non_additivity_all_abpq}), both Daurat-Gardner refutations (\nolinkurl{daurat_gardner_refutation_square} and \nolinkurl{daurat_gardner_refutation_l8_ball}), all-dimensions lifting (\nolinkurl{all_dimensions_lifting}), the AM-GM optimality identity, and the positive complements.
+\item \textbf{Zero-float exact rational verifier} (\nolinkurl{verify/verify_zero_float.py}): AST-audited to $(0, 0, 0)$ float literals, \texttt{float()} calls, and floating-point imports.
+\item \textbf{High-precision numerical audit} (\nolinkurl{verify/hp_check.py}): $55$-digit \texttt{mpmath} verification of optimal family ratios $\rho_{\max}(N)$, the $\ell_q$ threshold $q_{\mathrm{exact}} \approx 6.189477604433723492 < 6.2319013047040626325 = \ln 2 / \ln(19/17)$, continuous angular coverage of $(0, \arctan(1/2))$, and regular $n$-gon cross-ratio exclusion for $n \le 48$.
+\item \textbf{Adversarial test suite} (\nolinkurl{tests/test_verification.py}): $10$ tests under \texttt{pytest -W error}, including negative controls for unit lattice perturbations, $\ell_6$ separation failure, negative $s \in (-1, 0)$ failure, exact determinant sign, discrete $81$-point lattice X-ray matching, and explicit additivity of $0^\circ$ squares, $45^\circ$ squares, and disks.
+\item \textbf{Lean~4.36.0 \texttt{Init}-only formalization} (\nolinkurl{lean/DauratGardner.lean}, \nolinkurl{lean/AuditAxioms.lean}): Compiles with \nolinkurl{-DwarningAsError=true}, zero \texttt{sorry}, zero \texttt{admit}, zero \nolinkurl{native_decide}, and axioms strictly contained in $\{\texttt{propext}, \texttt{Quot.sound}\}$ (zero \nolinkurl{Classical.choice}), formalizing $23$ audited theorems over $\Z$ and $\Q$-scaled integers. Because \texttt{Init}-only Lean~4 does not include $\R$, Lebesgue measure, or Hausdorff distance, all continuous analytic steps (real $s$, Fubini-translation $L^1$ bounds, Hausdorff stability, Gardner-McMullen / Gardner-Gritzmann uniqueness, Proposition~\ref{prop:rigidity}, and Theorem~\ref{thm:positive}(a) and~(b)) are proved analytically on paper.
 \end{enumerate}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Claim / Component & Lean~4.36.0 (\texttt{Init}) & Python / \texttt{mpmath} & Paper Proof \\
+\midrule
+16-pt $V_4$ switching, $Q_4'$, $B_8^{\mathrm{rot}}$ & Proved (finite, \texttt{Option Int}) & Zero-float, pytest & Thm.~\ref{thm:dg16}(a), Tab.~\ref{tab:dg16} \\
+81-pt lattice $L_4 = Q_4' \cap \Z^2$ & Proved (\texttt{inDG\_Square}) & Zero-float, pytest & Thm.~\ref{thm:dg16}(e) \\
+Universal $(a,b,p/q)$ bijections & Proved ($\forall a,b,p,q \ge 1$) & 216 rational cases & Prop.~\ref{prop:bijections}, Thm.~\ref{thm:universal-ab}(a) \\
+AM-GM \& 3-dir det sign & Proved ($\forall$ integers) & Zero-float, 55-digit & Thm.~\ref{thm:universal-ab}(b), \ref{thm:positive}(c) \\
+All-$d$ discrete lifting shadow & Proved ($\forall d \in \N$) & $d \in \{2,3,4,5,10\}$ & Thm.~\ref{thm:all-dim}(a) \\
+Real $s$, $L^1$ bound, $d_H$-ball & Not formalized & 55-digit spot checks & Lem.~\ref{lem:fubini}, \ref{lem:ballswap}, Thm.~\ref{thm:universal-ab}(c) \\
+$\operatorname{PGL}_2(\R)$ \& GM ($N \ge 4$) & Not formalized & $n \le 48$ cross-ratios & Thm.~\ref{thm:universal-ab}(d), \ref{thm:all-dim}(b) \\
+Zigzag rigidity \& convex iff & Not formalized & Symbolic / analytic & Prop.~\ref{prop:rigidity}, Thm.~\ref{thm:positive}(a),(b) \\
+\bottomrule
+\end{tabular}
+\caption{Claim-by-claim verification matrix distinguishing formal \texttt{Init}-only Lean~4.36.0 theorems, exact rational/high-precision Python checks, and analytic paper proofs.}
+\label{tab:verif}
+\end{table}
 
 \section{Open Questions}
 \label{sec:open}
 
-Our results settle Daurat and Gardner's Problem~1.46 and all negative-integer cross-ratios $N \ge 4$, while pointing to two natural follow-up questions:
+Our results settle Daurat and Gardner's Problem~1.46, all negative-integer cross-ratios $-N$, and the exact convex-ridge classification for Euclidean squares under arbitrary finite direction sets $V$, leaving two natural questions open for unrestricted (non-convex) ridge functions:
 \begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
-\item \textbf{Arbitrary finite direction sets.} Does every finite set $V = \{v_1, \dots, v_m\} \subset \R^2 \setminus \{0\}$ ($m \ge 4$, including irrational cross-ratios and $m \ge 5$) admit a compact convex body $K \subset \R^2$ that is not $V$-additive (and not uniquely determined among bounded measurable sets by its parallel X-rays in $V^\perp$)?
-\item \textbf{Complete angular classification for squares under $V_4$.} Theorem~\ref{thm:dg16}(d) and Theorem~\ref{thm:positive}(d) settle every rotation angle $\phi \in [0, \arctan(1/2)] \cup \{\pi/4, \arctan(1/2) + \pi/4\} \pmod{\pi/2}$. Determining whether squares rotated by angles in the remaining three open subintervals $(\arctan(1/2), \pi/4)$, $(\pi/4, \arctan(1/2) + \pi/4)$, and $(\arctan(1/2) + \pi/4, \pi/2)$ (the first and third of which are interchanged by the reflection symmetry $\phi \mapsto \arctan(1/2) - \phi \pmod{\pi/2}$ of $V_4$) are $V_4$-additive remains an intriguing geometric problem.
+\item \textbf{Non-integer rational and irrational cross-ratios, and $m \ge 5$ directions.} Proposition~\ref{prop:rigidity} shows that centrally symmetric single-zigzag parallelogram switching components exist only for negative-integer cross-ratios $-KL$. Does every finite set $V = \{v_1, \dots, v_m\} \subset \R^2 \setminus \{0\}$ ($m \ge 4$, including non-integer rational cross-ratios such as $-5/2$, irrational cross-ratios, and $m \ge 5$) admit a planar convex body $K$ that is not $V$-additive for arbitrary (non-convex) functions $f_1, \dots, f_m : \R \to \R \cup \{-\infty\}$?
+\item \textbf{Unrestricted ridge-function classification for squares under $V_4$.} While Theorem~\ref{thm:positive}(b) completely settles convex $V_4$-ridge representations of squares across all angles $\phi$, for completely arbitrary (non-convex) $f_1, \dots, f_4 : \R \to \R \cup \{-\infty\}$, Theorem~\ref{thm:dg16}(d) and Theorem~\ref{thm:positive}(b) settle every angle $\phi \in [0, \arctan(1/2)] \cup \{\pi/4, \arctan(1/2) + \pi/4\} \pmod{\pi/2}$. Determining whether Euclidean squares rotated by angles in the remaining three open subintervals $(\arctan(1/2), \pi/4)$, $(\pi/4, \arctan(1/2) + \pi/4)$, and $(\arctan(1/2) + \pi/4, \pi/2)$ (the first and third of which are interchanged by the reflection symmetry $\phi \mapsto \arctan(1/2) - \phi \pmod{\pi/2}$ of $V_4$) admit non-convex $V_4$-additive representations remains open.
 \end{enumerate}
 
-\begin{thebibliography}{10}
+\begin{thebibliography}{15}
 
 \bibitem{AIM2005}
 American Institute of Mathematics,
 \emph{AimPL: Fourier analytic methods in convex geometry},
-Problem~1.46 (A.~Daurat and R.~J.~Gardner), 2005,
-available at \url{http://aimpl.org/fourierconvex}.
+Section~1, Problem~1.46 (A.~Daurat and R.~Gardner), 2005,
+available at \url{http://aimpl.org/fourierconvex/1/}.
 
 \bibitem{AlpersLarman2015}
 A.~Alpers and D.~G.~Larman,
@@ -601,6 +722,23 @@ Bull.\ Lond.\ Math.\ Soc.\ \textbf{47} (2015), 171-176.
 S.~Brunetti and A.~Daurat,
 \emph{An algorithm reconstructing convex lattice sets},
 Theoret.\ Comput.\ Sci.\ \textbf{304} (2003), 35-57.
+
+\bibitem{BDP2013}
+S.~Brunetti, P.~Dulio, and C.~Peri,
+\emph{On the non-additive sets of uniqueness in a finite grid},
+in \emph{Discrete Geometry for Computer Imagery (DGCI 2013)},
+Lecture Notes in Comput.\ Sci., vol.~7749, Springer, Berlin, 2013, 288-299.
+
+\bibitem{BDP2014}
+S.~Brunetti, P.~Dulio, and C.~Peri,
+\emph{Non-additive bounded sets of uniqueness in $\Z^n$},
+in \emph{Discrete Geometry for Computer Imagery (DGCI 2014)},
+Lecture Notes in Comput.\ Sci., vol.~8668, Springer, Cham, 2014, 226-237.
+
+\bibitem{BDP2015}
+S.~Brunetti, P.~Dulio, and C.~Peri,
+\emph{Discrete tomography determination of bounded sets in $\Z^n$},
+Discrete Appl.\ Math.\ \textbf{183} (2015), 20-30.
 
 \bibitem{CJ1976}
 J.~H.~Conway and A.~J.~Jones,
@@ -621,6 +759,12 @@ SIAM J.\ Appl.\ Math.\ \textbf{50} (1990), 288-306.
 P.~C.~Fishburn, J.~C.~Lagarias, J.~A.~Reeds, and L.~A.~Shepp,
 \emph{Sets uniquely determined by projections on axes II. Discrete case},
 Discrete Math.\ \textbf{91} (1991), 149-159.
+
+\bibitem{FS1999}
+P.~C.~Fishburn and L.~A.~Shepp,
+\emph{Sets of uniqueness and additivity in integer lattices},
+in G.~T.~Herman and A.~Kuba (eds.), \emph{Discrete Tomography: Foundations, Algorithms, and Applications},
+Birkh\"auser, Boston, 1999, 35-58.
 
 \bibitem{Gardner2006}
 R.~J.~Gardner,

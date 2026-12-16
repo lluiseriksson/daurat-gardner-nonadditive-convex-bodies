@@ -21,3 +21,5 @@ import DauratGardner
 #print axioms DauratGardner.positive_square_0_additive
 #print axioms DauratGardner.positive_square_45_additive
 #print axioms DauratGardner.positive_quadratic_3dir_span
+#print axioms DauratGardner.det_quadratic_3dir_identity
+#print axioms DauratGardner.daurat_gardner_refutation_square_ext

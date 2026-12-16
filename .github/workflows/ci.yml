@@ -47,7 +47,7 @@ jobs:
 
           out = pathlib.Path("audit_out.txt").read_text(encoding="utf-8")
           lines = [ln.strip() for ln in out.splitlines() if ln.strip()]
-          assert len(lines) == 21, f"Expected 21 audited theorems, got {len(lines)}"
+          assert len(lines) == 23, f"Expected 23 audited theorems, got {len(lines)}"
           allowed = {"propext", "Quot.sound"}
           for ln in lines:
               assert "does not depend on any axioms" in ln or "depends on axioms:" in ln, f"Unexpected line: {ln}"
@@ -55,5 +55,5 @@ jobs:
                   bracket = ln.split("[", 1)[1].rsplit("]", 1)[0]
                   axioms = {a.strip() for a in bracket.split(",") if a.strip()}
                   assert axioms <= allowed, f"Disallowed axioms {axioms - allowed} in: {ln}"
-          print("LEAN_CI_AUDIT_PASS: 21 theorems, axioms <= {propext, Quot.sound}")
+          print("LEAN_CI_AUDIT_PASS: 23 theorems, axioms <= {propext, Quot.sound}")
           PY

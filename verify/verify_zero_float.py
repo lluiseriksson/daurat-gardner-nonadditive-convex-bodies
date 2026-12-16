@@ -326,16 +326,73 @@ def verify_amgm_optimality_and_positive_complement():
     return True
 
 
+
+
+def verify_discrete_lattice_and_determinant_sign():
+    """
+    1. Exact discrete convex lattice set Q_4' cap Z^2: verify cardinality, separation,
+       and identical discrete X-rays of L_4 and E_disc = (L_4 minus X_4^+) U X_4^- in all 4 directions of V_4.
+    2. Exact 3x3 determinant sign identity for rank-1 symmetric matrices {v_i v_i^T} in R^2:
+       det([[p_i^2, p_i q_i, q_i^2]]) = -(p1 q2 - p2 q1)(p2 q3 - p3 q2)(p3 q1 - p1 q3).
+    """
+    Xp = {(-5, 3), (-4, -1), (-3, -5), (-1, 4), (1, -4), (3, 5), (4, 1), (5, -3)}
+    Xm = {(-5, 1), (-4, -3), (-3, 4), (-1, -5), (1, 5), (3, -4), (4, 3), (5, -1)}
+    V4 = [(1, 0), (0, 1), (2, 1), (-1, 2)]
+
+    L4 = {
+        (x, y)
+        for x in range(-10, 11)
+        for y in range(-10, 11)
+        if abs(4 * x + y) <= 18 and abs(-x + 4 * y) <= 18
+    }
+    # Check bounding box is strict: no points outside [-5, 5]^2
+    assert all(-5 <= x <= 5 and -5 <= y <= 5 for x, y in L4)
+    assert len(L4) == 81, f"Unexpected |Q_4' cap Z^2| = {len(L4)}"
+    assert Xp <= L4
+    assert Xm.isdisjoint(L4)
+
+    E_disc = (L4 - Xp) | Xm
+    assert len(E_disc) == len(L4) == 81
+    assert E_disc != L4
+    assert len(L4 ^ E_disc) == 16
+    for dx, dy in V4:
+        c_L = Counter(dx * x + dy * y for x, y in L4)
+        c_E = Counter(dx * x + dy * y for x, y in E_disc)
+        assert c_L == c_E
+
+    # Exact determinant identity with minus sign (including test case (0,1),(1,1),(2,1) -> -2)
+    triples = [
+        ((0, 1), (1, 1), (2, 1)),
+        ((1, 0), (0, 1), (2, 1)),
+        ((1, 0), (2, 1), (-1, 2)),
+        ((3, -2), (1, 4), (-5, 2)),
+        ((2, 3), (-1, 5), (4, -3)),
+    ]
+    for (p1, q1), (p2, q2), (p3, q3) in triples:
+        det = (
+            p1 * p1 * (p2 * q2 * q3 * q3 - q2 * q2 * p3 * q3)
+            - p1 * q1 * (p2 * p2 * q3 * q3 - q2 * q2 * p3 * p3)
+            + q1 * q1 * (p2 * p2 * p3 * q3 - p2 * q2 * p3 * p3)
+        )
+        rhs = -(p1 * q2 - p2 * q1) * (p2 * q3 - p3 * q2) * (p3 * q1 - p1 * q3)
+        assert det == rhs
+    # Verify exact test value -2 for (0,1),(1,1),(2,1)
+    assert -(0 * 1 - 1 * 1) * (1 * 1 - 2 * 1) * (2 * 1 - 0 * 1) == -2
+    return len(L4)
+
+
 def main():
     audit = ast_zero_float_audit(Path(__file__))
     assert audit == (0, 0, 0), f"AST zero-float audit failed: {audit}"
     assert verify_daurat_gardner_16pt()
     n_fam = verify_universal_family()
     assert verify_amgm_optimality_and_positive_complement()
+    n_lat = verify_discrete_lattice_and_determinant_sign()
     print(f"AST_ZERO_FLOAT_AUDIT={audit}")
     print(f"DAURAT_GARDNER_16PT=PASS")
     print(f"UNIVERSAL_FAMILY_CASES={n_fam} PASS")
     print(f"AMGM_POSITIVE_AND_ALL_D_LIFTING=PASS")
+    print(f"DISCRETE_LATTICE_CARD={n_lat} AND DET_SIGN=PASS")
     print("VERIFY_ZERO_FLOAT_ALL_PASS")
 
 

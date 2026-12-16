@@ -757,4 +757,165 @@ theorem positive_quadratic_3dir_span (A B C x y : Int) :
     = (4 * A - 4 * B) * (x * x) + (4 * C - B) * (y * y) + B * ((2 * x + y) * (2 * x + y)) := by
   int_ring
 
+/-- Exact 3x3 determinant identity for rank-1 symmetric matrices {v_i v_i^T} in R^2 (with exact sign). -/
+theorem det_quadratic_3dir_identity (p1 q1 p2 q2 p3 q3 : Int) :
+    p1 * p1 * (p2 * q2 * (q3 * q3) - q2 * q2 * (p3 * q3))
+    - p1 * q1 * (p2 * p2 * (q3 * q3) - q2 * q2 * (p3 * p3))
+    + q1 * q1 * (p2 * p2 * (p3 * q3) - p2 * q2 * (p3 * p3))
+    = -((p1 * q2 - p2 * q1) * (p2 * q3 - p3 * q2) * (p3 * q1 - p1 * q3)) := by
+  int_ring
+
+/-- Extended integer addition modeling Z U {-infty} via Option Int (none = -infty). -/
+def extAdd : Option Int → Option Int → Option Int
+  | some a, some b => some (a + b)
+  | _, _ => none
+
+def extNonneg : Option Int → Prop
+  | some v => v ≥ 0
+  | none => False
+
+private theorem extAdd_some_left {a b : Option Int} {v : Int} (h : extAdd a b = some v) :
+    ∃ x y : Int, a = some x ∧ b = some y ∧ v = x + y := by
+  cases a with
+  | none => simp [extAdd] at h
+  | some x =>
+    cases b with
+    | none => simp [extAdd] at h
+    | some y =>
+      simp only [extAdd, Option.some.injEq] at h
+      exact ⟨x, y, rfl, rfl, h.symm⟩
+
+private theorem extNonneg_iff_some {o : Option Int} : extNonneg o ↔ ∃ v : Int, o = some v ∧ v ≥ 0 := by
+  cases o with
+  | none => exact ⟨fun h => False.elim h, fun ⟨_, h, _⟩ => by cases h⟩
+  | some v => exact ⟨fun h => ⟨v, rfl, h⟩, fun ⟨w, hw, hge⟩ => by cases hw; exact hge⟩
+
+/-- Refutation of Daurat-Gardner Problem 1.46 for extended-valued ridge functions f_i : Z -> Z U {-infty}. -/
+theorem daurat_gardner_refutation_square_ext (f1 f2 f3 f4 : Int → Option Int) :
+    ¬ (∀ z : Pt, inDG_Square z ↔
+        extNonneg (extAdd (extAdd (extAdd (f1 z.1) (f2 z.2)) (f3 (2 * z.1 + z.2))) (f4 (-z.1 + 2 * z.2)))) := by
+  intro hrep
+  have hfin_xp : ∀ z ∈ dgXp,
+      (f1 z.1).isSome ∧ (f2 z.2).isSome ∧ (f3 (2 * z.1 + z.2)).isSome ∧ (f4 (-z.1 + 2 * z.2)).isSome := by
+    intro z hz
+    have hnn := (hrep z).mp (dg16_all_in_square z hz)
+    obtain ⟨v, hv, _⟩ := extNonneg_iff_some.mp hnn
+    obtain ⟨a3, x4, ha3, hx4, _⟩ := extAdd_some_left hv
+    obtain ⟨a2, x3, ha2, hx3, _⟩ := extAdd_some_left ha3
+    obtain ⟨x1, x2, hx1, hx2, _⟩ := extAdd_some_left ha2
+    rw [hx1, hx2, hx3, hx4]
+    exact ⟨rfl, rfl, rfl, rfl⟩
+  -- Since the projection multisets of dgXm equal those of dgXp, all four functions are finite on dgXm too.
+  let g1 : Int → Int := fun t => (f1 t).getD 0
+  let g2 : Int → Int := fun t => (f2 t).getD 0
+  let g3 : Int → Int := fun t => (f3 t).getD 0
+  let g4 : Int → Int := fun t => (f4 t).getD 0
+  let F : Pt → Int := fun z => g1 z.1 + g2 z.2 + g3 (2 * z.1 + z.2) + g4 (-z.1 + 2 * z.2)
+  have hge_of : ∀ z ∈ dgXp, F z ≥ 0 := by
+    intro z hz
+    have hnn := (hrep z).mp (dg16_all_in_square z hz)
+    obtain ⟨v, hv, hge⟩ := extNonneg_iff_some.mp hnn
+    obtain ⟨a3, x4, ha3, hx4, hv4⟩ := extAdd_some_left hv
+    obtain ⟨a2, x3, ha2, hx3, hv3⟩ := extAdd_some_left ha3
+    obtain ⟨x1, x2, hx1, hx2, hv2⟩ := extAdd_some_left ha2
+    simp only [F, g1, g2, g3, g4, hx1, hx2, hx3, hx4, Option.getD_some]
+    rw [hv4, hv3, hv2] at hge
+    exact hge
+  -- Helper: extract finiteness on dgXm from matching points in dgXp
+  have hf1_eq : ∀ z ∈ dgXm, (f1 z.1).isSome := by
+    intro z hz
+    simp only [dgXm, List.mem_cons, List.not_mem_nil, or_false] at hz
+    rcases hz with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    · exact (hfin_xp (-5, 3) (by simp [dgXp])).1
+    · exact (hfin_xp (-4, -1) (by simp [dgXp])).1
+    · exact (hfin_xp (-3, -5) (by simp [dgXp])).1
+    · exact (hfin_xp (-1, 4) (by simp [dgXp])).1
+    · exact (hfin_xp (1, -4) (by simp [dgXp])).1
+    · exact (hfin_xp (3, 5) (by simp [dgXp])).1
+    · exact (hfin_xp (4, 1) (by simp [dgXp])).1
+    · exact (hfin_xp (5, -3) (by simp [dgXp])).1
+  have hf2_eq : ∀ z ∈ dgXm, (f2 z.2).isSome := by
+    intro z hz
+    simp only [dgXm, List.mem_cons, List.not_mem_nil, or_false] at hz
+    rcases hz with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    · exact (hfin_xp (4, 1) (by simp [dgXp])).2.1
+    · exact (hfin_xp (5, -3) (by simp [dgXp])).2.1
+    · exact (hfin_xp (-1, 4) (by simp [dgXp])).2.1
+    · exact (hfin_xp (-3, -5) (by simp [dgXp])).2.1
+    · exact (hfin_xp (3, 5) (by simp [dgXp])).2.1
+    · exact (hfin_xp (1, -4) (by simp [dgXp])).2.1
+    · exact (hfin_xp (-5, 3) (by simp [dgXp])).2.1
+    · exact (hfin_xp (-4, -1) (by simp [dgXp])).2.1
+  have hf3_eq : ∀ z ∈ dgXm, (f3 (2 * z.1 + z.2)).isSome := by
+    intro z hz
+    simp only [dgXm, List.mem_cons, List.not_mem_nil, or_false] at hz
+    rcases hz with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    · exact (hfin_xp (-4, -1) (by simp [dgXp])).2.2.1
+    · exact (hfin_xp (-3, -5) (by simp [dgXp])).2.2.1
+    · exact (hfin_xp (1, -4) (by simp [dgXp])).2.2.1
+    · exact (hfin_xp (-5, 3) (by simp [dgXp])).2.2.1
+    · exact (hfin_xp (5, -3) (by simp [dgXp])).2.2.1
+    · exact (hfin_xp (-1, 4) (by simp [dgXp])).2.2.1
+    · exact (hfin_xp (3, 5) (by simp [dgXp])).2.2.1
+    · exact (hfin_xp (4, 1) (by simp [dgXp])).2.2.1
+  have hf4_eq : ∀ z ∈ dgXm, (f4 (-z.1 + 2 * z.2)).isSome := by
+    intro z hz
+    simp only [dgXm, List.mem_cons, List.not_mem_nil, or_false] at hz
+    rcases hz with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    · exact (hfin_xp (3, 5) (by simp [dgXp])).2.2.2
+    · exact (hfin_xp (4, 1) (by simp [dgXp])).2.2.2
+    · exact (hfin_xp (-5, 3) (by simp [dgXp])).2.2.2
+    · exact (hfin_xp (1, -4) (by simp [dgXp])).2.2.2
+    · exact (hfin_xp (-1, 4) (by simp [dgXp])).2.2.2
+    · exact (hfin_xp (5, -3) (by simp [dgXp])).2.2.2
+    · exact (hfin_xp (-4, -1) (by simp [dgXp])).2.2.2
+    · exact (hfin_xp (-3, -5) (by simp [dgXp])).2.2.2
+  have hlt_of : ∀ z ∈ dgXm, F z < 0 := by
+    intro z hz
+    have hnot := dg16_all_out_square z hz
+    have h1 := hf1_eq z hz
+    have h2 := hf2_eq z hz
+    have h3 := hf3_eq z hz
+    have h4 := hf4_eq z hz
+    cases h1' : f1 z.1 with
+    | none => rw [h1'] at h1; cases h1
+    | some x1 =>
+      cases h2' : f2 z.2 with
+      | none => rw [h2'] at h2; cases h2
+      | some x2 =>
+        cases h3' : f3 (2 * z.1 + z.2) with
+        | none => rw [h3'] at h3; cases h3
+        | some x3 =>
+          cases h4' : f4 (-z.1 + 2 * z.2) with
+          | none => rw [h4'] at h4; cases h4
+          | some x4 =>
+            have hval : F z = x1 + x2 + x3 + x4 := by
+              simp only [F, g1, g2, g3, g4, h1', h2', h3', h4', Option.getD_some]
+            rw [hval]
+            cases Int.decLe 0 (x1 + x2 + x3 + x4) with
+            | isTrue hge =>
+              have hnn : extNonneg (extAdd (extAdd (extAdd (f1 z.1) (f2 z.2)) (f3 (2 * z.1 + z.2))) (f4 (-z.1 + 2 * z.2))) := by
+                rw [h1', h2', h3', h4']; exact hge
+              exact False.elim (hnot ((hrep z).mpr hnn))
+            | isFalse hnge => exact Int.not_le.mp hnge
+  have hsum_pos : ∀ L : List Pt, (∀ z ∈ L, F z ≥ 0) → listSum L F ≥ 0 := by
+    intro L hL
+    induction L with
+    | nil => exact Int.le_refl 0
+    | cons x xs ih => exact Int.add_nonneg (hL x (List.mem_cons_self ..)) (ih (fun z hz => hL z (List.mem_cons_of_mem x hz)))
+  have hsum_neg : ∀ L : List Pt, L ≠ [] → (∀ z ∈ L, F z < 0) → listSum L F < 0 := by
+    intro L hne hL
+    induction L with
+    | nil => exact False.elim (hne rfl)
+    | cons x xs ih =>
+      have hx := hL x (List.mem_cons_self ..)
+      cases xs with
+      | nil => change F x + 0 < 0; rw [Int.add_zero]; exact hx
+      | cons y ys => exact Int.add_neg hx (ih (by simp) (fun z hz => hL z (List.mem_cons_of_mem x hz)))
+  have hp := hsum_pos dgXp hge_of
+  have hm := hsum_neg dgXm (by simp [dgXm]) hlt_of
+  have heq : listSum dgXp F = listSum dgXm F := dg16_ridge_sum_eq g1 g2 g3 g4
+  rw [heq] at hp
+  exact Int.not_le.mpr hm hp
+
 end DauratGardner

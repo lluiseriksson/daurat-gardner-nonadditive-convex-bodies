@@ -103,3 +103,7 @@ def test_negative_control_disk_is_additive():
     for x in range(-10, 11):
         for y in range(-10, 11):
             assert ((R2 - 2 * x * x) + (R2 - 2 * y * y) >= 0) == (x * x + y * y <= R2)
+
+
+def test_discrete_lattice_and_det_sign():
+    assert vzf.verify_discrete_lattice_and_determinant_sign() == 81
